@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CYBER//SOC 資安股監控中心</title>
+<meta name="description" content="台美資安股分析：驅動因子、即時行情、駭客事件研究、Rule of 40、政策雷達與文獻回顧。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="scanlines" aria-hidden="true"></div>
+
+<!-- ========== 頂部狀態列 ========== -->
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">🛡</span>
+    <span class="brand-name">CYBER<span class="slash">//</span>SOC</span>
+    <span class="brand-sub">資安股監控中心</span>
+  </div>
+  <div class="status">
+    <span class="dot" id="liveDot"></span>
+    <span id="mktStatus">連線中…</span>
+    <span class="sep">|</span>
+    <span>資料時間 <b id="updatedAt">--</b></span>
+    <button class="refresh" id="refreshBtn" title="重新讀取最新報價與新聞">⟳ 更新資料</button>
+  </div>
+</header>
+
+<!-- 跑馬燈 -->
+<div class="ticker" aria-label="即時報價跑馬燈"><div class="ticker-track" id="tickerTrack"><span class="muted">&gt; 載入報價…</span></div></div>
+
+<!-- 導覽 -->
+<nav class="nav" id="nav">
+  <button data-tab="boot" class="active"><span class="n">01</span>總覽</button>
+  <button data-tab="quotes"><span class="n">02</span>即時行情</button>
+  <button data-tab="compare"><span class="n">03</span>台美對照</button>
+  <button data-tab="events"><span class="n">04</span>駭客事件研究</button>
+  <button data-tab="hedge"><span class="n">05</span>避險屬性</button>
+  <button data-tab="rule40"><span class="n">06</span>Rule of 40</button>
+  <button data-tab="policy"><span class="n">07</span>政策・季節性</button>
+  <button data-tab="lab"><span class="n">08</span>資安實驗室</button>
+  <button data-tab="news"><span class="n">09</span>情資新聞</button>
+  <button data-tab="refs"><span class="n">10</span>文獻回顧</button>
+</nav>
+
+<!-- 指令列 -->
+<form class="cmd" id="cmdForm" autocomplete="off">
+  <label for="cmdInput" class="prompt">analyst@soc:~$</label>
+  <input id="cmdInput" spellcheck="false" placeholder="輸入指令，例如 help、scan CRWD、cd events">
+</form>
+<div class="cmd-out" id="cmdOut" hidden></div>
+
+<main>
+
+<!-- ================= 01 總覽 ================= -->
+<section class="tab active" id="tab-boot">
+  <div class="hero">
+    <pre class="boot" id="bootLog" aria-live="polite"></pre>
+    <div class="hero-text">
+      <h1>資安股，到底在吃什麼？</h1>
+      <p>航運股吃運價與油價，生技股吃訂單與「富爸爸」，<b>資安股吃的是「恐懼」與「法規」</b>：駭客鬧得越兇、政府管得越嚴，企業的資安預算就越大。但台股與美股的資安股，其實是兩種完全不同的生意。</p>
+    </div>
+  </div>
+
+  <h2 class="sec"><span>#</span> 驅動因子 <small>點卡片看詳細、跳到對應分析</small></h2>
+  <div class="drivers" id="drivers"></div>
+
+  <h2 class="sec"><span>#</span> 族群快照</h2>
+  <div class="snap" id="snapshot"></div>
+
+  <div class="grid2">
+    <div class="panel">
+      <h3>今日強弱 <small>依漲跌幅排序</small></h3>
+      <div id="movers"></div>
+    </div>
+    <div class="panel">
+      <h3>最新情資 <small><a href="#news" data-go="news">看全部 →</a></small></h3>
+      <ul class="news-mini" id="newsMini"></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 02 即時行情 ================= -->
+<section class="tab" id="tab-quotes">
+  <h2 class="sec"><span>#</span> 即時行情 <small>點任一列可看個股詳細（等同指令 scan 代號）</small></h2>
+  <div class="note">網頁不會自己跳動，按右上角 <b>⟳ 更新資料</b> 才會讀取最新報價。後台在交易時段約每 15 分鐘抓一次資料，所以可能比券商軟體慢幾分鐘。</div>
+  <div class="filters" id="quoteFilter">
+    <button data-f="all" class="on">全部</button>
+    <button data-f="TW">台股</button>
+    <button data-f="US">美股</button>
+    <button data-f="etf">ETF</button>
+  </div>
+  <div class="table-wrap"><table class="qt" id="quoteTable"></table></div>
+</section>
+
+<!-- ================= 03 台美對照 ================= -->
+<section class="tab" id="tab-compare">
+  <h2 class="sec"><span>#</span> 兩種完全不同的生意</h2>
+  <div class="vs">
+    <div class="vs-card tw">
+      <h3><span class='mk tw'>TW</span> 台股資安股</h3>
+      <ul>
+        <li><b>做什麼：</b>資安服務 (SOC、滲透測試)、系統整合、代理國外產品</li>
+        <li><b>客戶：</b>政府、國營事業、金融業、中大型企業</li>
+        <li><b>賺錢方式：</b>專案制、標案、人力服務，毛利率約 10–45%</li>
+        <li><b>估值：</b>本益比十幾到二十幾倍，殖利率常有 3–5%</li>
+        <li><b>最吃：</b>政策法規、政府預算、地緣政治題材</li>
+      </ul>
+    </div>
+    <div class="vs-mid">VS</div>
+    <div class="vs-card us">
+      <h3><span class='mk us'>US</span> 美股資安股</h3>
+      <ul>
+        <li><b>做什麼：</b>自己研發產品：防火牆、端點防護、零信任雲端平台</li>
+        <li><b>客戶：</b>全球企業，越大的公司買越多套</li>
+        <li><b>賺錢方式：</b>訂閱制 SaaS，毛利率常在 70–85%</li>
+        <li><b>估值：</b>常用股價營收比 (P/S) 看，本益比動輒上百倍甚至沒有</li>
+        <li><b>最吃：</b>ARR 成長、利率、AI 與雲端轉型、併購</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2 class="sec"><span>#</span> 產業鏈地圖 <small>點公司看介紹</small></h2>
+  <div class="chain" id="chain"></div>
+
+  <h2 class="sec"><span>#</span> 報酬比較</h2>
+  <div class="panel">
+    <div class="toolbar">
+      <div class="filters" id="perfRange">
+        <button data-r="0.25">3 個月</button>
+        <button data-r="1" class="on">1 年</button>
+        <button data-r="3">3 年</button>
+        <button data-r="5">5 年</button>
+      </div>
+      <div class="checks" id="perfChecks"></div>
+    </div>
+    <div class="chart-box tall"><canvas id="perfChart"></canvas></div>
+    <p class="small muted">「台股資安平均」「美股資安平均」為本站追蹤個股等權重平均（每日報酬平均後累積）。美股為美元計價、未換匯。</p>
+  </div>
+
+  <h2 class="sec"><span>#</span> 估值與體質 <small>點欄位標題排序</small></h2>
+  <div class="table-wrap"><table class="qt" id="valTable"></table></div>
+  <p class="small muted">資料來源：Yahoo Finance。殖利率為近一年現金股利 ÷ 股價；P/S = 市值 ÷ 近四季營收。「—」代表資料源沒有提供（例如虧損公司沒有本益比）。</p>
+</section>
+
+<!-- ================= 04 事件研究 ================= -->
+<section class="tab" id="tab-events">
+  <h2 class="sec"><span>#</span> 駭客事件 → 股價反應 <small>事件研究法 (Event Study)</small></h2>
+  <div class="note">
+    <b>問題：</b>有大型駭客事件時，資安股真的會漲嗎？<br>
+    <b>方法：</b>以事件公開前一個交易日收盤 (t = −1) 為基準 0%，計算之後每天的累積報酬；再減去同市場大盤（美股用 S&amp;P 500、台股用加權指數），得到<b>超額報酬</b>。這是 MacKinlay (1997) 事件研究法的簡化版。
+  </div>
+  <div class="timeline" id="timeline"></div>
+
+  <div class="grid2 wide-left">
+    <div class="panel">
+      <h3 id="evTitle">--</h3>
+      <p class="small" id="evDesc"></p>
+      <div class="toolbar">
+        <label class="slider">事件窗：t = −1 → +<b id="winVal">10</b> 天
+          <input type="range" id="winSlider" min="1" max="30" value="10"></label>
+        <div class="filters" id="evMode">
+          <button data-m="raw" class="on">累積報酬</button>
+          <button data-m="ab">超額報酬</button>
+        </div>
+      </div>
+      <div class="checks" id="evChecks"></div>
+      <div class="chart-box tall"><canvas id="evChart"></canvas></div>
+    </div>
+    <div class="panel">
+      <h3>事件窗結果</h3>
+      <div class="table-wrap"><table class="qt small" id="evTable"></table></div>
+      <h3 style="margin-top:18px">所有事件的平均超額報酬</h3>
+      <div class="table-wrap"><table class="qt small" id="evSummary"></table></div>
+      <p class="small muted" id="evInsight"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 05 避險屬性 ================= -->
+<section class="tab" id="tab-hedge">
+  <h2 class="sec"><span>#</span> 資安股有避險屬性嗎？</h2>
+  <div class="note">
+    <b>想法：</b>景氣不好時，企業可以砍行銷、砍出差，但很難砍資安（被駭的代價太大），所以有人說資安股是「防禦型成長股」。<br>
+    <b>怎麼驗證：</b>真正的避險資產在<b>大盤下跌時不跟著跌</b>。下面用四種方法檢查，並拿黃金 (GLD)、美國長債 (TLT) 這兩個傳統避險資產來比。美股對照 S&amp;P 500，台股對照加權指數。
+  </div>
+  <div class="verdict" id="hedgeVerdict"></div>
+
+  <h2 class="sec"><span>#</span> 測試一：股災期間的表現</h2>
+  <div class="panel">
+    <div class="chart-box tall"><canvas id="crisisChart"></canvas></div>
+    <p class="small muted">每段期間從大盤高點算到低點的報酬。「資安平均」為本站追蹤個股的平均。若該期間某檔尚未上市則不列入。</p>
+  </div>
+
+  <h2 class="sec"><span>#</span> 測試二～四：Beta、下跌捕獲率、最差交易日</h2>
+  <div class="panel">
+    <div class="toolbar">
+      <div class="filters" id="hedgeRange">
+        <button data-r="1">近 1 年</button>
+        <button data-r="3" class="on">近 3 年</button>
+        <button data-r="5">近 5 年</button>
+      </div>
+    </div>
+    <div class="table-wrap"><table class="qt" id="hedgeTable"></table></div>
+    <div class="howto">
+      <div><b>Beta</b>：大盤漲跌 1% 時它平均漲跌多少。<span class="pass">&lt; 1 比較抗跌</span>，&gt; 1 波動比大盤大。</div>
+      <div><b>相關係數</b>：和大盤同方向的程度，-1 到 1。越低越有分散效果。</div>
+      <div><b>下跌捕獲率</b>：大盤下跌的日子，它跌了大盤的幾成。<span class="pass">&lt; 100% 代表跌得比較少</span>。</div>
+      <div><b>最差 5% 交易日</b>：大盤最慘的那幾天，它平均表現多少。</div>
+    </div>
+  </div>
+
+  <h2 class="sec"><span>#</span> 圖解：越靠左下越有避險效果</h2>
+  <div class="panel">
+    <div class="chart-box tall"><canvas id="hedgeScatter"></canvas></div>
+    <p class="small muted">注意：00875 雖然在台股掛牌，但持股是美國資安股，美股在台股收盤後才交易，所以它和加權指數的「同日」連動被低估，Beta 偏低不代表真的抗跌。<br>X 軸 Beta、Y 軸下跌捕獲率。黃金、美債通常在左下角；如果資安股也在左下，才算有避險屬性。</p>
+  </div>
+</section>
+
+<!-- ================= 06 Rule of 40 ================= -->
+<section class="tab" id="tab-rule40">
+  <h2 class="sec"><span>#</span> Rule of 40：成長和賺錢，至少要有一個很強</h2>
+  <div class="note">
+    <b>Rule of 40 = 營收成長率 (%) + 自由現金流利潤率 (%)</b>。≥ 40 被視為健康的軟體公司 (Feld, 2015)。<br>
+    高成長但還在燒錢的公司，或成長慢但很會賺的公司，都可能及格；兩邊都弱的就危險了。台股資安公司多為服務與代理型，本來就不是 SaaS，列進來是為了對照兩種商業模式的差異。
+  </div>
+  <div class="grid2 wide-left">
+    <div class="panel">
+      <div class="checks" id="r40Checks"></div>
+      <div class="chart-box tall"><canvas id="r40Chart"></canvas></div>
+      <p class="small muted">X 軸：營收年增率（最近一季 YoY）　Y 軸：自由現金流 ÷ 近四季營收。斜線為 X + Y = 40。泡泡大小代表市值。</p>
+    </div>
+    <div class="panel">
+      <h3>排行榜</h3>
+      <div id="r40Rank"></div>
+      <h3 style="margin-top:18px">自己算算看</h3>
+      <label class="slider">營收成長率 <b id="gVal">25</b>%<input type="range" id="gSlider" min="-20" max="80" value="25"></label>
+      <label class="slider">自由現金流利潤率 <b id="mVal">20</b>%<input type="range" id="mSlider" min="-40" max="60" value="20"></label>
+      <div class="calc-out" id="r40Out"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 06 政策・季節性 ================= -->
+<section class="tab" id="tab-policy">
+  <h2 class="sec"><span>#</span> 政策雷達 <small>台股資安股最重要的需求來源</small></h2>
+  <div class="policy" id="policy"></div>
+
+  <h2 class="sec"><span>#</span> 月份季節性熱力圖</h2>
+  <div class="note">台灣政府標案多在下半年驗收，系統整合與資安服務商的營收常「前低後高」。那<b>股價</b>有沒有月份效應？下面用歷史股價計算每個月的漲跌幅。</div>
+  <div class="panel">
+    <div class="toolbar">
+      <label>選擇標的
+        <select id="seasonSel"></select>
+      </label>
+    </div>
+    <div class="table-wrap"><table class="heat" id="heat"></table></div>
+    <div class="chart-box"><canvas id="seasonChart"></canvas></div>
+    <p class="small muted" id="seasonNote"></p>
+  </div>
+</section>
+
+<!-- ================= 07 實驗室 ================= -->
+<section class="tab" id="tab-lab">
+  <h2 class="sec"><span>#</span> 釣魚郵件判斷測驗 <small>你能騙過駭客嗎？</small></h2>
+  <div class="quiz" id="quiz"></div>
+
+  <h2 class="sec"><span>#</span> 資安名詞 → 誰在賺這個錢</h2>
+  <div class="gloss" id="gloss"></div>
+</section>
+
+<!-- ================= 08 新聞 ================= -->
+<section class="tab" id="tab-news">
+  <h2 class="sec"><span>#</span> 情資新聞</h2>
+  <div class="filters" id="newsFilter">
+    <button data-f="all" class="on">全部</button>
+    <button data-f="tw">台股資安</button>
+    <button data-f="us">美股資安</button>
+    <button data-f="threat">攻擊事件</button>
+  </div>
+  <ul class="news" id="newsList"></ul>
+  <p class="small muted">來源：Google News RSS，由 GitHub Actions 定時抓取。標題版權屬原媒體。</p>
+</section>
+
+<!-- ================= 09 文獻 ================= -->
+<section class="tab" id="tab-refs">
+  <h2 class="sec"><span>#</span> 文獻回顧 <small>本站每個分析背後的學理依據</small></h2>
+  <div class="filters" id="litFilter"></div>
+  <div class="lit" id="lit"></div>
+</section>
+
+</main>
+
+<!-- 個股詳細 -->
+<div class="modal" id="modal" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <button class="close" id="mClose" aria-label="關閉">✕</button>
+    <h3 id="mTitle"></h3>
+    <p class="small" id="mNote"></p>
+    <div class="kv" id="mKv"></div>
+    <div class="chart-box"><canvas id="mChart"></canvas></div>
+  </div>
+</div>
+
+<footer>
+  <p>資料來源：Yahoo Finance（行情、基本面）、Google News RSS（新聞）、各公司公開資訊。</p>
+  <p>⚠ 本站為課堂專題研究用途，所有內容不構成任何投資建議。投資前請自行查證並評估風險。</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="js/content.js"></script>
+<script src="js/analysis.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
