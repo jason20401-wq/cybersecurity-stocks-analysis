@@ -1,0 +1,42 @@
+name: Update market data
+
+on:
+  schedule:
+    # GitHub 用 UTC 時間。台股盤中 (台北 09:00–13:30 = UTC 01:00–05:30)
+    - cron: "*/15 1-5 * * 1-5"
+    # 美股盤中 (約 UTC 13:30–21:00)
+    - cron: "*/15 13-21 * * 1-5"
+    # 每天收盤後完整更新一次（含歷史股價、基本面）
+    - cron: "30 22 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install yfinance
+      - name: Fetch data
+        run: |
+          if [ "${{ github.event.schedule }}" = "30 22 * * *" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            python scripts/fetch_data.py full
+          else
+            python scripts/fetch_data.py quotes
+          fi
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898733+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          git diff --cached --quiet || git commit -m "data: auto update $(date -u +'%Y-%m-%d %H:%M') UTC"
+          git push
