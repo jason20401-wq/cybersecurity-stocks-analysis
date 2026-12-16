@@ -144,11 +144,11 @@ function drawCrisis() {
 
 function drawHedgeTable() {
   const rows = hedgeRows(hedgeYears);
-  const kindTag = { "avg-us": "<span class='mk us'>US</span>", "avg-tw": "<span class='mk tw'>TW</span>", hedge: "<span class='pill' style='color:#e6d36a'>避險</span>", etf: "<span class='pill' style='color:#9aa7b0'>ETF</span>", us: "<span class='mk us'>US</span>", tw: "<span class='mk tw'>TW</span>" };
+  const kindTag = { "avg-us": "<span class=\"mk us\">US</span>", "avg-tw": "<span class=\"mk tw\">TW</span>", hedge: "<span class=\"pill\" style=\"color:#e6d36a\">避險</span>", etf: "<span class=\"pill\" style=\"color:#9aa7b0\">ETF</span>", us: "<span class=\"mk us\">US</span>", tw: "<span class=\"mk tw\">TW</span>" };
   let html = `<thead><tr><th>標的</th><th>Beta</th><th>相關係數</th><th>下跌捕獲率</th><th>上漲捕獲率</th><th>最差5%日：它 / 大盤</th><th>年化波動</th><th>最大回撤</th><th class="l">判定</th></tr></thead><tbody>`;
   rows.forEach((r, i) => {
-    if (i === 2) html += `<tr class="grp"><td colspan="9">// 傳統避險資產與 ETF</td></tr>`;
-    if (i === 6) html += `<tr class="grp"><td colspan="9">// 個股</td></tr>`;
+    if (i === 2) html += `<tr class="grp"><td colspan="9">&#47;&#47; 傳統避險資產與 ETF</td></tr>`;
+    if (i === 6) html += `<tr class="grp"><td colspan="9">&#47;&#47; 個股</td></tr>`;
     const mt = r.m, lv = hedgeLevel(mt);
     const bold = r.kind.startsWith("avg") ? "font-weight:800" : "";
     if (!mt) { html += `<tr><td class="nm">${kindTag[r.kind]} ${esc(r.label)}</td><td colspan="8" class="muted l">上市時間太短，資料不足</td></tr>`; return; }
@@ -202,8 +202,8 @@ function drawHedgeTable() {
       <div class="small">Beta <b>${mt ? mt.beta.toFixed(2) : "—"}</b> · 下跌捕獲 <b>${mt ? mt.downCap.toFixed(0) + "%" : "—"}</b><br>股災期間平均比大盤 <b class="${cls(cd)}">${fmtPct(cd, 1)}</b></div></div>`;
   };
   $("#hedgeVerdict").innerHTML =
-    card("美股資安股", us, usC, "<span class='mk us'>US</span>") +
-    card("台股資安股", tw, twC, "<span class='mk tw'>TW</span>") +
+    card("美股資安股", us, usC, "<span class=\"mk us\">US</span>") +
+    card("台股資安股", tw, twC, "<span class=\"mk tw\">TW</span>") +
     `<div class="v-card"><div class="v-t">對照：傳統避險資產</div><div class="v-big pass">黃金 Beta ${gld ? gld.beta.toFixed(2) : "—"}</div>
       <div class="small">美債 TLT Beta <b>${tlt ? tlt.beta.toFixed(2) : "—"}</b><br>真正的避險資產 Beta 會接近 0 甚至為負</div></div>` +
     `<p class="small muted" style="grid-column:1/-1;margin:0">以上為近 ${hedgeYears} 年數據（切換下方期間會一起更新）。過去表現不代表未來。</p>`;

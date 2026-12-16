@@ -45,35 +45,54 @@ async function getJSON(url) {
   return r.json();
 }
 
+// 部署在 Google Apps Script 時，資料由後端即時抓取；在本機或 GitHub 則讀 data/*.json
+const IS_GAS = typeof google !== "undefined" && google.script && google.script.run;
+function gasCall(fn, arg) {
+  return new Promise((resolve, reject) => {
+    google.script.run.withSuccessHandler((s) => resolve(JSON.parse(s))).withFailureHandler(reject)[fn](arg);
+  });
+}
+const loadMarket = (force) => (IS_GAS ? gasCall("getMarket", !!force) : getJSON("data/market.json"));
+const loadNews = (force) => (IS_GAS ? gasCall("getNews", !!force) : getJSON("data/news.json"));
+
+function showError(msg) {
+  const out = $("#cmdOut");
+  if (!out) return;
+  out.hidden = false;
+  out.innerHTML += `<span class="down">⚠ ${esc(msg)}</span>\n`;
+}
+window.addEventListener("error", (e) => showError(`${e.message} (${(e.filename || "").split("/").pop()}:${e.lineno})`));
+window.addEventListener("unhandledrejection", (e) => showError("Promise: " + (e.reason && (e.reason.message || e.reason))));
+
 async function init() {
+  (window.__early || []).forEach((m) => showError("早期錯誤：" + m));
   bootLog();
+  if (IS_GAS) $("#mktStatus").textContent = "正在抓取即時報價…";
+  if (IS_GAS) $("#quoteNote").innerHTML = "網頁不會自己跳動，按右上角 <b>⟳ 更新資料</b> 會立刻向 Yahoo Finance 抓當下報價（美股接近即時，台股可能延遲約 20 分鐘）。本益比、毛利率等基本面為定期快照。";
   try {
-    S.market = await getJSON("data/market.json");
+    S.market = await loadMarket(false);
   } catch (e) {
-    $("#mktStatus").textContent = "資料載入失敗（請用網頁伺服器開啟，不要直接雙擊 html）";
+    $("#mktStatus").textContent = IS_GAS ? "資料載入失敗，請按「更新資料」再試一次" : "資料載入失敗（請用網頁伺服器開啟，不要直接雙擊 html）";
     console.error(e);
     return;
   }
-  try { S.news = (await getJSON("data/news.json")).items || []; } catch (e) { S.news = []; }
+  if (IS_GAS) $("#mktStatus").textContent = "報價已取得，正在讀取新聞…";
+  try { S.news = (await loadNews(false)).items || []; } catch (e) { S.news = []; showError("新聞載入失敗：" + (e && e.message)); }
+  if (IS_GAS) $("#mktStatus").textContent = "正在繪製圖表…";
 
-  renderDrivers();
-  renderAllQuotes();
-  renderChain();
-  renderPerf();
-  renderValuation();
-  renderEvents();
-  renderRule40();
-  renderPolicy();
-  renderSeason();
-  renderQuiz();
-  renderGlossary();
-  renderNews();
-  renderLit();
-  renderHedge();
-  setupNav();
-  setupCmd();
-  updateStatus();
-  renderSummaries();
+  // 每個區塊獨立執行：某一塊出錯不會讓整個網站停住，並把錯誤顯示出來方便除錯
+  const errs = [];
+  const steps = [renderDrivers, renderAllQuotes, renderChain, renderPerf, renderValuation, renderEvents, renderRule40,
+    renderPolicy, renderSeason, renderQuiz, renderGlossary, renderNews, renderLit, renderHedge, setupNav, setupCmd,
+    updateStatus, renderSummaries];
+  for (const f of steps) {
+    try { f(); } catch (e) { errs.push(`${f.name}: ${e && e.message}`); console.error(f.name, e); }
+  }
+  if (errs.length) {
+    const out = $("#cmdOut");
+    out.hidden = false;
+    out.innerHTML = '<span class="down">⚠ 部分區塊載入失敗：</span>\n' + errs.map(esc).join("\n");
+  }
   setInterval(updateStatus, 30000);
   $("#refreshBtn").addEventListener("click", refreshData);
 }
@@ -95,8 +114,8 @@ async function refreshData() {
   btn.textContent = "⟳ 更新中…";
   const before = S.market.updated;
   try {
-    S.market = await getJSON("data/market.json");
-    try { S.news = (await getJSON("data/news.json")).items || []; } catch (e) { /* 保留舊新聞 */ }
+    S.market = await loadMarket(true);
+    try { S.news = (await loadNews(true)).items || []; } catch (e) { /* 保留舊新聞 */ }
     renderAllQuotes();
     drawPerf();
     renderValuation();
@@ -220,8 +239,8 @@ function renderQuoteTable() {
   const f = quoteFilter;
   const pass = (s) => s.group !== "fx" && (f === "all" || (f === "etf" ? s.group === "etf" : s.market === f && s.group !== "etf"));
   const sections = [
-    ["<span class='mk tw'>TW</span> 台股資安", (s) => s.market === "TW" && isStock(s)],
-    ["<span class='mk us'>US</span> 美股資安", (s) => s.market === "US" && isStock(s)],
+    ["<span class=\"mk tw\">TW</span> 台股資安", (s) => s.market === "TW" && isStock(s)],
+    ["<span class=\"mk us\">US</span> 美股資安", (s) => s.market === "US" && isStock(s)],
     ["ETF", (s) => s.group === "etf"],
     ["大盤基準", (s) => s.group === "bench"],
     ["傳統避險資產", (s) => s.group === "hedge"],
@@ -230,7 +249,7 @@ function renderQuoteTable() {
   for (const [title, fn] of sections) {
     const rows = syms((s) => fn(s) && pass(s));
     if (!rows.length) continue;
-    html += `<tr class="grp"><td colspan="9">// ${title}</td></tr>`;
+    html += `<tr class="grp"><td colspan="9">&#47;&#47; ${title}</td></tr>`;
     for (const s of rows) {
       const fd = s.fund || {};
       const g = GROUPS[s.group] || {};
@@ -291,7 +310,7 @@ function renderChain() {
   $("#chain").innerHTML = cols.map((k) => {
     const g = GROUPS[k];
     const list = syms((s) => s.group === k);
-    return `<div class="chain-col" style="border-top:3px solid ${g.color}"><h4 style="color:${g.color}">${k.startsWith("tw") ? "<span class='mk tw'>TW</span>" : "<span class='mk us'>US</span>"} ${g.label}</h4><p>${g.desc}</p>
+    return `<div class="chain-col" style="border-top:3px solid ${g.color}"><h4 style="color:${g.color}">${k.startsWith("tw") ? "<span class=\"mk tw\">TW</span>" : "<span class=\"mk us\">US</span>"} ${g.label}</h4><p>${g.desc}</p>
       ${list.map((s) => `<button class="chip" data-scan="${s.symbol}">${esc(s.zh)}<small>${code(s.symbol)}</small></button>`).join("")}</div>`;
   }).join("");
 }
@@ -420,7 +439,7 @@ function renderValuation() {
   const head = `<thead><tr>${VAL_COLS.map((c) => `<th class="${c.l ? "l" : ""}" data-k="${c.k}">${c.t}${valSort.k === c.k ? (valSort.dir > 0 ? " ▲" : " ▼") : ""}</th>`).join("")}</tr></thead>`;
   const body = rows.map((r) => `<tr class="click" data-scan="${r.sym}">${VAL_COLS.map((c) => {
     const v = r[c.k];
-    if (c.k === "zh") return `<td class="nm">${r.market === "TW" ? "<span class='mk tw'>TW</span>" : "<span class='mk us'>US</span>"} ${esc(v)}<small>${code(r.sym)}</small></td>`;
+    if (c.k === "zh") return `<td class="nm">${r.market === "TW" ? "<span class=\"mk tw\">TW</span>" : "<span class=\"mk us\">US</span>"} ${esc(v)}<small>${code(r.sym)}</small></td>`;
     if (c.k === "grp") return `<td class="l"><span class="pill" style="color:${r.color}">${esc(v)}</span></td>`;
     if (v === Infinity) return `<td class="muted">>999</td>`;
     const color = ["g", "fcf", "r1"].includes(c.k) ? cls(v) : c.k === "r40" && isNum(v) ? (v >= 40 ? "pass" : "flat") : "";
@@ -455,7 +474,7 @@ function abnormalPath(s, date, win) {
 function renderEvents() {
   $("#timeline").innerHTML = EVENTS.map((e, i) => `<button class="ev ${i === evIdx ? "on" : ""}" data-i="${i}" style="color:${i === evIdx ? EVENT_TYPES[e.type].color : ""}">
     <span class="d">${e.date}</span><span class="pt" style="color:${EVENT_TYPES[e.type].color}"></span><span class="t">${esc(e.title)}</span>
-    <span class="pill" style="color:${EVENT_TYPES[e.type].color};font-size:10px">${EVENT_TYPES[e.type].label}</span></button>`).join("");
+    <span class="pill" style="color:${EVENT_TYPES[e.type].color};font-size:11.5px">${EVENT_TYPES[e.type].label}</span></button>`).join("");
   $$("#timeline .ev").forEach((b) => b.addEventListener("click", () => { evIdx = +b.dataset.i; renderEvents(); }));
   const list = syms((s) => s.group !== "bench" && s.group !== "fx");
   let ci = 0;
@@ -531,7 +550,7 @@ function renderEvSummary() {
 // ---------- 05 Rule of 40 ----------
 const r40Show = new Set(["TW", "US"]);
 function renderRule40() {
-  $("#r40Checks").innerHTML = [["US", "<span class='mk us'>US</span> 美股", "#38e1ff"], ["TW", "<span class='mk tw'>TW</span> 台股", "#00ff9c"]].map(([k, l, c]) => `<label class="on"><input type="checkbox" value="${k}" checked><span class="sw" style="background:${c}"></span>${l}</label>`).join("");
+  $("#r40Checks").innerHTML = [["US", "<span class=\"mk us\">US</span> 美股", "#38e1ff"], ["TW", "<span class=\"mk tw\">TW</span> 台股", "#00ff9c"]].map(([k, l, c]) => `<label class="on"><input type="checkbox" value="${k}" checked><span class="sw" style="background:${c}"></span>${l}</label>`).join("");
   drawRule40();
   const calc = () => {
     const g = +$("#gSlider").value, m = +$("#mSlider").value, sc = g + m;
@@ -570,7 +589,7 @@ function drawRule40() {
   });
   const rank = valRows().filter((r) => isNum(r.r40)).sort((a, b) => b.r40 - a.r40);
   const max = Math.max(...rank.map((r) => Math.abs(r.r40)), 40);
-  $("#r40Rank").innerHTML = rank.map((r, i) => `<div class="rank" data-scan="${r.sym}" style="cursor:pointer"><span class="r">${i + 1}</span><span>${r.market === "TW" ? "<span class='mk tw'>TW</span>" : "<span class='mk us'>US</span>"} ${esc(r.zh)}</span><span class="v ${r.r40 >= 40 ? "pass" : r.r40 < 0 ? "fail" : ""}">${r.r40.toFixed(1)}</span>
+  $("#r40Rank").innerHTML = rank.map((r, i) => `<div class="rank" data-scan="${r.sym}" style="cursor:pointer"><span class="r">${i + 1}</span><span>${r.market === "TW" ? "<span class=\"mk tw\">TW</span>" : "<span class=\"mk us\">US</span>"} ${esc(r.zh)}</span><span class="v ${r.r40 >= 40 ? "pass" : r.r40 < 0 ? "fail" : ""}">${r.r40.toFixed(1)}</span>
     <span class="track"><i style="width:${(Math.max(0, r.r40) / max) * 100}%;background:${r.r40 >= 40 ? "var(--green)" : "#3b5a4e"}"></i></span></div>`).join("");
 }
 
@@ -696,7 +715,15 @@ function renderLit() {
       <div class="acts"><a class="btn" href="${litLink(l)}" target="_blank" rel="noopener">查詢原文</a><button class="btn" data-apa="${esc(apa(l))}">複製 APA 引文</button></div>
     </article>`).join("");
   $$("#lit [data-apa]").forEach((b) => b.addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(b.dataset.apa); b.textContent = "已複製 ✓"; } catch { b.textContent = "複製失敗"; }
+    try { await navigator.clipboard.writeText(b.dataset.apa); b.textContent = "已複製 ✓"; }
+    catch {
+      // GAS 網頁在 iframe 裡，剪貼簿 API 可能被擋，改用舊方法
+      const ta = document.createElement("textarea");
+      ta.value = b.dataset.apa; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      b.textContent = document.execCommand("copy") ? "已複製 ✓" : "複製失敗";
+      ta.remove();
+    }
     setTimeout(() => (b.textContent = "複製 APA 引文"), 1500);
   }));
 }
@@ -708,7 +735,7 @@ function go(tab) {
   S.tab = tab;
   $$(".tab").forEach((t) => t.classList.toggle("active", t.id === "tab-" + tab));
   $$("#nav button").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
-  if (location.hash !== "#" + tab) history.replaceState(null, "", "#" + tab);
+  try { if (location.hash !== "#" + tab) history.replaceState(null, "", "#" + tab); } catch (e) { /* GAS iframe 內可能不允許 */ }
   Object.values(S.charts).forEach((c) => c && c.resize());
   return true;
 }

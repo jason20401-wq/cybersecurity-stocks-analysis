@@ -87,7 +87,7 @@
 <!-- ================= 02 即時行情 ================= -->
 <section class="tab" id="tab-quotes">
   <h2 class="sec"><span>#</span> 即時行情 <small>點任一列可看個股詳細（等同指令 scan 代號）</small></h2>
-  <div class="note">網頁不會自己跳動，按右上角 <b>⟳ 更新資料</b> 才會讀取最新報價。後台在交易時段約每 15 分鐘抓一次資料，所以可能比券商軟體慢幾分鐘。</div>
+  <div class="note" id="quoteNote">網頁不會自己跳動，按右上角 <b>⟳ 更新資料</b> 才會讀取最新報價。後台在交易時段約每 15 分鐘抓一次資料，所以可能比券商軟體慢幾分鐘。</div>
   <div class="filters" id="quoteFilter">
     <button data-f="all" class="on">全部</button>
     <button data-f="TW">台股</button>
@@ -312,6 +312,10 @@
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+window.__early = [];
+window.addEventListener("error", function (e) { window.__early.push(e.message + " @" + (e.filename || "").split("/").pop() + ":" + e.lineno + ":" + e.colno); });
+</script>
 <script src="js/content.js"></script>
 <script src="js/analysis.js"></script>
 <script src="js/app.js"></script>

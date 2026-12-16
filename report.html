@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>資安股值得投資嗎？期末總結報告</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff;--panel:#f5f8f7;--panel2:#eef3f1;--line:#e2e8e5;--line2:#c9d4cf;
+  --fg:#1d2925;--muted:#62736c;--green:#0a8a56;--cyan:#1c64a8;--amber:#b86e00;--red:#cf2339;--purple:#7a3fc0;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --sans:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#dfe5e2;color:var(--fg);font-family:var(--sans);overflow:hidden}
+b,strong{color:#0f1a16}
+.stage{position:fixed;inset:0}
+.deck{width:1280px;height:720px;position:absolute;left:50%;top:50%;transform-origin:center center}
+.slide{position:absolute;inset:0;padding:52px 64px 56px;display:none;flex-direction:column;
+  background:var(--bg);
+  border-top:8px solid var(--green);overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.12)}
+.slide.on{display:flex;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.tag{font-family:var(--mono);font-size:16px;color:var(--green);letter-spacing:2px;margin-bottom:6px}
+.tag span{color:var(--muted)}
+h1{margin:0 0 22px;font-size:40px;font-weight:900;line-height:1.25;color:#0f1a16}
+h1 em{font-style:normal;color:var(--green)}
+h2{margin:0 0 10px;font-size:22px;color:var(--cyan);font-weight:700}
+p{margin:0}
+.foot{position:absolute;left:64px;right:64px;bottom:20px;display:flex;justify-content:space-between;font-family:var(--mono);font-size:13px;color:var(--muted)}
+.grid{display:grid;gap:20px;flex:1;min-height:0}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--panel);border:1px solid var(--line2);border-radius:10px;padding:18px 22px;position:relative}
+.card.hl{border-color:var(--green);border-width:2px;background:#eef8f3}
+.card.warn{border-color:var(--amber);border-width:2px;background:#fdf7ec}
+.card.bad{border-color:var(--red);border-width:2px;background:#fdf1f2}
+.k{font-family:var(--mono);font-size:14px;color:var(--muted);letter-spacing:1px}
+.big{font-family:var(--mono);font-size:44px;font-weight:800;color:#0f1a16;line-height:1.1;margin:6px 0}
+.big small{font-size:20px;color:var(--muted);font-weight:600}
+.txt{font-size:20px;line-height:1.6}
+.list{margin:0;padding:0;list-style:none;font-size:20px;line-height:1.55}
+.list li{padding:6px 0 6px 26px;position:relative}
+.list li::before{content:"▸";position:absolute;left:0;color:var(--green)}
+.g{color:var(--green)}.c{color:var(--cyan)}.a{color:var(--amber)}.r{color:var(--red)}.m{color:var(--muted)}
+.mono{font-family:var(--mono)}
+.prompt{font-family:var(--sans);font-size:18px;line-height:1.65;background:#f3f6f5;border:1px solid var(--line2);border-radius:8px;padding:16px 18px;color:var(--fg)}
+.prompt .pr{color:var(--green)}
+.pill{display:inline-block;font-family:var(--mono);font-size:14px;padding:2px 10px;border-radius:99px;border:1px solid currentColor;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:18px}
+th{font-family:var(--mono);font-size:14px;color:var(--muted);font-weight:600;text-align:right;padding:8px 10px;border-bottom:1px solid var(--line2);letter-spacing:1px}
+td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;font-family:var(--mono)}
+th:first-child,td:first-child,th.l,td.l{text-align:left;font-family:var(--sans)}
+tr.hl td{background:#eef8f3}
+tr.dim td{opacity:.55}
+.win{color:var(--green);font-weight:800}
+.verdict{font-family:var(--sans);font-weight:700}
+.band{position:relative;height:74px;margin:34px 0 10px}
+.band .axis{position:absolute;left:0;right:0;top:34px;height:6px;background:var(--line2);border-radius:3px}
+.band .zone{position:absolute;top:26px;height:22px;background:rgba(10,138,86,.18);border:1px solid var(--green);border-radius:4px}
+.band .mk{position:absolute;top:0;transform:translateX(-50%);text-align:center;font-family:var(--mono);font-size:14px;white-space:nowrap}
+.band .mk i{display:block;width:2px;height:58px;margin:4px auto 0;background:currentColor}
+.band .lb{position:absolute;top:56px;transform:translateX(-50%);font-family:var(--mono);font-size:13px;color:var(--muted);white-space:nowrap}
+.gate{display:flex;align-items:center;gap:12px;font-size:19px;padding:9px 0;border-bottom:1px dashed var(--line)}
+.gate .ic{font-family:var(--mono);font-weight:800;width:30px;text-align:center}
+.big-q{font-size:30px;line-height:1.5;font-weight:700}
+.arrow{font-family:var(--mono);font-size:40px;color:var(--green);display:grid;place-items:center}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.answers .card{padding:16px 20px}
+.answers .n{font-family:var(--mono);color:var(--green);font-size:15px}
+.answers .v{font-size:25px;font-weight:800;color:#0f1a16;margin-top:4px}
+.answers .d{font-size:16px;color:var(--muted);margin-top:4px}
+/* HUD */
+.hud{position:fixed;right:14px;bottom:12px;display:flex;gap:8px;align-items:center;font-family:var(--mono);font-size:13px;color:var(--muted);z-index:20;opacity:.35;transition:opacity .2s}
+.hud:hover{opacity:1}
+.hud button{background:#fff;color:var(--fg);border:1px solid var(--line2);border-radius:6px;padding:5px 10px;font-family:var(--mono);cursor:pointer}
+.bar{position:fixed;left:0;top:0;height:3px;background:var(--green);z-index:20;transition:width .3s}
+.timer{position:fixed;left:14px;top:10px;font-family:var(--mono);font-size:14px;color:var(--muted);z-index:20;display:none;background:rgba(255,255,255,.95);border:1px solid var(--line2);border-radius:6px;padding:4px 10px}
+.timer.on{display:block}.timer .over{color:var(--red)}
+.notes{position:fixed;left:0;right:0;bottom:0;max-height:42vh;overflow:auto;background:#fffef8;color:var(--fg);box-shadow:0 -6px 24px rgba(0,0,0,.15);border-top:3px solid var(--green);padding:16px 28px 22px;z-index:30;display:none;font-size:18px;line-height:1.75}
+.notes.on{display:block}
+.notes .h{font-family:var(--mono);font-size:13px;color:var(--green);margin-bottom:6px}
+.notes p{margin:0 0 10px;padding-left:12px;border-left:3px solid #2E8B57}
+.help{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;place-items:center;z-index:40}
+.help.on{display:grid}
+.help div{background:var(--panel);border:1px solid var(--line2);border-radius:10px;padding:24px 32px;font-size:17px;line-height:2}
+.help kbd{font-family:var(--mono);background:#f3f6f5;border:1px solid var(--line2);border-radius:4px;padding:1px 8px;margin-right:8px;color:var(--green)}
+@media print{
+  html,body{overflow:visible;height:auto;background:#fff}
+  .stage{position:static;display:block}.deck{transform:none!important;position:static;width:auto;height:auto}
+  .slide{position:relative;display:flex!important;width:1280px;height:720px;page-break-after:always;animation:none}
+  .hud,.bar,.timer,.notes,.help{display:none!important}
+  @page{size:1280px 720px;margin:0}
+}
+</style>
+</head>
+<body>
+<div class="bar" id="bar"></div>
+<div class="timer" id="timer"></div>
+<div class="stage"><div class="deck" id="deck">
+
+<!-- 1 開場 -->
+<section class="slide" data-min="1">
+  <div class="tag">CYBER<span>//</span>SOC ▸ 期末總結報告</div>
+  <h1>資安股值得投資嗎？<br><span style="font-size:28px;font-weight:700;color:var(--muted)">用 AI 四步驟，做一次可以檢查的投資判斷</span></h1>
+  <div class="answers">
+    <div class="card"><div class="n">Q1 環節值不值得投資</div><div class="v">值得，但要挑</div><div class="d">多數台股資安是低毛利的整合與代理</div></div>
+    <div class="card hl"><div class="n">Q2 買哪一家</div><div class="v">首選 中華資安 <span class="m mono" style="font-size:18px">7765</span></div><div class="d">備案：現價就能行動的 敦陽科 2480</div></div>
+    <div class="card"><div class="n">Q3 合理價帶</div><div class="v mono">201–281 <small style="font-size:16px;color:var(--muted)">元</small></div><div class="d">現價 <b class="r">476.5</b> 元 → 高估，不追價</div></div>
+    <div class="card bad"><div class="n">Q4 最大雷點</div><div class="v">估值過熱＋客戶集中</div><div class="d">本益比 40 倍；客戶集中在中華電信集團與政府</div></div>
+  </div>
+  <div class="foot"><span>資料：CYBER//SOC 網站（Yahoo Finance）2026-12-16</span><span>01 / 12</span></div>
+</section>
+
+<!-- 2 步驟一 -->
+<section class="slide" data-min="1.5">
+  <div class="tag">STEP 01 ▸ 問對問題</div>
+  <h1>同一個問題，<em>兩種問法</em></h1>
+  <div class="grid" style="grid-template-columns:1fr 70px 1.5fr">
+    <div class="card bad" style="display:flex;flex-direction:column;justify-content:center">
+      <div class="k">✗ 壞問題</div>
+      <div class="big-q" style="margin:10px 0">「資安股會漲嗎？」</div>
+      <div class="txt m">AI：駭客攻擊增加、政府重視資安，長期看好……<br><b class="r">→ 完全無法檢查</b></div>
+    </div>
+    <div class="arrow">➜</div>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="grid g3" style="flex:none;gap:12px">
+        <div class="card" style="padding:12px 16px"><div class="k">目標</div><div class="txt"><b>判斷獲利體質</b></div></div>
+        <div class="card" style="padding:12px 16px"><div class="k">限制</div><div class="txt"><b>只用近三年公開財報</b></div></div>
+        <div class="card" style="padding:12px 16px"><div class="k">障礙</div><div class="txt"><b>分不清本業與業外</b></div></div>
+      </div>
+      <div class="prompt"><span class="pr">&gt;</span> 你是一位<b class="c">保守的證券分析師</b>。只根據我提供的<b class="c">中華資安近三年財報</b>，判斷它的<b class="c">獲利體質</b>，結論只能是<b class="c">穩定／警戒／惡化</b>三選一，並<b class="a">標註哪些數字你不確定</b>。</div>
+      <div class="txt">好指令 ＝ <span class="pill c">角色</span><span class="pill c">資料範圍</span><span class="pill c">判斷什麼</span><span class="pill c">結論分類</span><span class="pill a">標註不確定</span></div>
+    </div>
+  </div>
+  <div class="foot"><span>課堂步驟一：同一個問題兩種問法、好指令四要素</span><span>02 / 12</span></div>
+</section>
+
+<!-- 3 步驟二 -->
+<section class="slide" data-min="2">
+  <div class="tag">STEP 02 ▸ 打造 AI 專業分身</div>
+  <h1>不讓 AI 上網亂找，<em>我們自己餵資料</em></h1>
+  <div class="grid g3" style="flex:none;margin-bottom:20px">
+    <div class="card"><div class="k">AI 硬限制 ①</div><div class="txt"><b>資料可能過時</b></div></div>
+    <div class="card"><div class="k">AI 硬限制 ②</div><div class="txt"><b>會一本正經地編數字</b></div></div>
+    <div class="card"><div class="k">AI 硬限制 ③</div><div class="txt"><b>不知道你要看什麼</b></div></div>
+  </div>
+  <div class="grid g2">
+    <div class="card hl">
+      <h2>知識庫 = 年報 ＋ 自製網站</h2>
+      <ul class="list" style="font-size:18px">
+        <li>公開資訊觀測站 近三年年報、財報 → 每章摘要＋關鍵字</li>
+        <li>營收結構圖、趨勢圖 → 視覺模型轉成文字</li>
+        <li><b class="g">CYBER//SOC</b>：16 檔台美資安股＋ETF，交易時段每 15 分鐘自動更新報價、基本面、新聞</li>
+        <li>鐵則：<b class="a">「只根據我提供的資料回答」</b></li>
+      </ul>
+    </div>
+    <div class="card warn">
+      <h2 class="a" style="color:var(--amber)">真的抓到資料錯誤</h2>
+      <table>
+        <tr><th class="l">股票</th><th>資料源顯示</th><th class="l">原因</th></tr>
+        <tr><td>偉康</td><td class="r">毛利率 0%</td><td class="l">資料缺漏</td></tr>
+        <tr><td>CrowdStrike</td><td class="r">本益比 3,490 倍</td><td class="l">獲利接近零而失真</td></tr>
+      </table>
+      <p class="txt" style="margin-top:14px">直接丟給 AI 會照單全收 → 標成「<b class="a">不確定</b>」，回頭用財報核對</p>
+    </div>
+  </div>
+  <div class="foot"><span>課堂步驟二：AI 三大硬限制、公開資訊觀測站資料下載、年報圖表</span><span>03 / 12</span></div>
+</section>
+
+<!-- 4 體質健檢 -->
+<section class="slide" data-min="1.5">
+  <div class="tag">CHECK ▸ 指令① 獲利體質　② 現金流　④ 六指標</div>
+  <h1>會不會賺？<em>錢有沒有真的進來？</em></h1>
+  <table>
+    <tr><th class="l">公司</th><th class="l">類型</th><th>毛利率</th><th>營業利益率</th><th>ROE</th><th>營收成長</th><th>自由現金流</th><th class="l">判定</th></tr>
+    <tr class="hl"><td>中華資安</td><td class="l">資安服務</td><td class="g">45.9%</td><td class="g">24.0%</td><td>23.9%</td><td>14.6%</td><td>+4.1 億</td><td class="l verdict g">健康</td></tr>
+    <tr class="hl"><td>安碁資訊</td><td class="l">資安服務</td><td class="g">40.7%</td><td>15.2%</td><td>11.0%</td><td>8.6%</td><td>+3.1 億</td><td class="l verdict g">健康</td></tr>
+    <tr class="hl"><td>敦陽科</td><td class="l">系統整合</td><td>23.1%</td><td>11.5%</td><td>28.7%</td><td>30.9%</td><td>+6.0 億</td><td class="l verdict g">健康</td></tr>
+    <tr><td>精誠</td><td class="l">系統整合</td><td>18.7%</td><td class="a">3.4%</td><td>15.2%</td><td>50.7%</td><td>+38.4 億</td><td class="l verdict a">警戒（利潤薄）</td></tr>
+    <tr class="dim"><td>華電網</td><td class="l">系統整合</td><td>18.4%</td><td>2.9%</td><td>5.9%</td><td>32.5%</td><td class="r">−4.3 億</td><td class="l verdict a">警戒</td></tr>
+    <tr class="dim"><td>零壹</td><td class="l">代理商</td><td>12.1%</td><td>6.1%</td><td>22.2%</td><td>47.3%</td><td class="r">−3.3 億</td><td class="l verdict a">警戒</td></tr>
+    <tr class="dim"><td>邁達特</td><td class="l">代理商</td><td>14.1%</td><td>3.0%</td><td>9.6%</td><td>13.7%</td><td class="r">−22.2 億</td><td class="l verdict r">高風險</td></tr>
+  </table>
+  <div class="grid g2" style="flex:none;margin-top:18px">
+    <div class="txt">只有<b class="g">資安服務型</b>毛利率 40% 以上；代理商只有 12–14%</div>
+    <div class="txt">營收在長、<b class="r">錢沒進來</b>（自由現金流為負）→ 不進入估值</div>
+  </div>
+  <div class="foot"><span>偉康資料不足排除｜負債比、流動比率（指令③）待用財報補上</span><span>04 / 12</span></div>
+</section>
+
+<!-- 5 同業 + 護城河 -->
+<section class="slide" data-min="1.2">
+  <div class="tag">COMPARE ▸ 指令⑥ 同業比較　⑤ 護城河</div>
+  <h1>二比二平手，<em>用護城河決勝</em></h1>
+  <div class="grid" style="grid-template-columns:1.05fr 1fr">
+    <div>
+      <table>
+        <tr><th class="l">同業四指標</th><th>中華資安</th><th>安碁</th><th>敦陽科</th></tr>
+        <tr><td>毛利率</td><td class="win">45.9%</td><td>40.7%</td><td>23.1%</td></tr>
+        <tr><td>營業利益率</td><td class="win">24.0%</td><td>15.2%</td><td>11.5%</td></tr>
+        <tr><td>ROE <span class="m" style="font-size:13px">（暫代 ROIC）</span></td><td>23.9%</td><td>11.0%</td><td class="win">28.7%</td></tr>
+        <tr><td>營收成長 <span class="m" style="font-size:13px">（暫代市占趨勢）</span></td><td>14.6%</td><td>8.6%</td><td class="win">30.9%</td></tr>
+        <tr><td><b>勝出項數</b></td><td class="win">2</td><td>0</td><td class="win">2</td></tr>
+      </table>
+      <p class="txt" style="margin-top:16px">中華資安：<b class="g">高毛利＋高報酬</b> → 技術與信任型護城河<br>敦陽科：低毛利＋高報酬 → 靠營運效率，較易被追上</p>
+    </div>
+    <div class="card" style="padding:10px 12px">
+      <svg viewBox="0 0 520 400" width="100%" height="100%" font-family="JetBrains Mono, monospace">
+        <rect x="60" y="20" width="440" height="320" fill="none" stroke="#c9d4cf"/>
+        <!-- x: gm 0..50 -> 60..500 ; y: roe 0..32 -> 340..20 -->
+        <line x1="324" y1="20" x2="324" y2="340" stroke="#c9d4cf" stroke-dasharray="4 4"/>
+        <line x1="60" y1="190" x2="500" y2="190" stroke="#c9d4cf" stroke-dasharray="4 4"/>
+        <text x="412" y="40" fill="#0a8a56" font-size="13" text-anchor="middle">護城河強</text>
+        <text x="192" y="40" fill="#62736c" font-size="13" text-anchor="middle">靠效率</text>
+        <text x="412" y="330" fill="#62736c" font-size="13" text-anchor="middle">有定價力、報酬低</text>
+        <text x="192" y="330" fill="#cf2339" font-size="13" text-anchor="middle">脆弱</text>
+        <text x="280" y="372" fill="#62736c" font-size="13" text-anchor="middle">毛利率 →（虛線 30%）</text>
+        <text x="20" y="180" fill="#62736c" font-size="13" text-anchor="middle" transform="rotate(-90 20 180)">ROE →（虛線 15%）</text>
+        <g font-size="14">
+          <circle cx="464" cy="101" r="9" fill="#0a8a56"/><text x="452" y="88" fill="#0f1a16" text-anchor="end">中華資安</text>
+          <circle cx="418" cy="230" r="7" fill="#1c64a8"/><text x="418" y="256" fill="#1d2925" text-anchor="middle">安碁</text>
+          <circle cx="263" cy="45" r="8" fill="#b86e00"/><text x="276" y="50" fill="#1d2925">敦陽科</text>
+          <circle cx="225" cy="188" r="6" fill="#62736c"/><text x="225" y="176" fill="#62736c" text-anchor="middle">精誠</text>
+          <circle cx="222" cy="281" r="6" fill="#62736c"/><text x="236" y="286" fill="#62736c">華電網</text>
+          <circle cx="166" cy="98" r="6" fill="#62736c"/><text x="152" y="103" fill="#62736c" text-anchor="end">零壹</text>
+          <circle cx="184" cy="236" r="6" fill="#62736c"/><text x="170" y="241" fill="#62736c" text-anchor="end">邁達特</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <div class="foot"><span>規則：贏兩項以上者勝｜四象限：毛利率 × 報酬率</span><span>05 / 12</span></div>
+</section>
+
+<!-- 6 新聞情緒 -->
+<section class="slide" data-min="0.8">
+  <div class="tag">SENTIMENT ▸ 指令⑫ 新聞情緒分析</div>
+  <h1>新聞情緒，<em>跑在基本面前面</em></h1>
+  <div class="grid" style="grid-template-columns:1fr 1.25fr">
+    <div class="card">
+      <div class="k">近兩天 25 則台股資安新聞</div>
+      <div style="display:flex;height:46px;border-radius:6px;overflow:hidden;margin:16px 0 12px;font-family:var(--mono);font-weight:800;font-size:18px">
+        <div style="flex:20;background:var(--green);color:#fff;display:grid;place-items:center">20</div>
+        <div style="flex:3;background:#9aa9a3;color:#fff;display:grid;place-items:center">3</div>
+        <div style="flex:2;background:var(--red);color:#fff;display:grid;place-items:center">2</div>
+      </div>
+      <div class="txt"><span class="g">■ 正面 20</span>　<span class="m">■ 中性 3</span>　<span class="r">■ 負面 2</span></div>
+      <ul class="list" style="font-size:17px;margin-top:14px">
+        <li>「中華資安創天價」「領軍漲停」</li>
+        <li>負面的 2 則：<b class="a">短線過熱、被列處置股</b></li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="k">中華資安 收盤價（11/17 – 12/16）</div>
+      <svg id="spark" viewBox="0 0 560 250" width="100%" style="margin-top:6px"></svg>
+      <div class="grid g2" style="gap:10px;margin-top:4px">
+        <div><div class="k">股價（一個月）</div><div class="big" style="font-size:34px"><span class="r">+76%</span></div></div>
+        <div><div class="k">營收成長（財報）</div><div class="big" style="font-size:34px">14.6%</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>矛盾：股價漲七成，獲利數字沒有變</span><span>06 / 12</span></div>
+</section>
+
+<!-- 7 估值 中華資安 -->
+<section class="slide" data-min="1.2">
+  <div class="tag">VALUATION ▸ 指令⑦ 估值與進場區</div>
+  <h1>中華資安：好公司，<em class="r" style="color:var(--red);text-shadow:none">但現在太貴</em></h1>
+  <div class="grid g4" style="flex:none">
+    <div class="card"><div class="k">EPS 近四季／預估</div><div class="big" style="font-size:32px">11.83 <small>/ 14.03</small></div></div>
+    <div class="card bad"><div class="k">本益比</div><div class="big" style="font-size:32px"><span class="r">40.3</span> <small>倍</small></div></div>
+    <div class="card"><div class="k">同業中位數</div><div class="big" style="font-size:32px">19.7 <small>倍</small></div></div>
+    <div class="card"><div class="k">FCF 殖利率</div><div class="big" style="font-size:32px">2.1<small>%</small></div></div>
+  </div>
+  <div class="card" style="margin-top:20px;padding-bottom:26px">
+    <div class="txt">合理價帶 ＝ EPS × 17～20 倍 → <b class="g">11.83 × 17 ≈ 201 元 ～ 14.03 × 20 ≈ 281 元</b></div>
+    <div class="band" id="band1"></div>
+  </div>
+  <div class="grid g2" style="flex:none;margin-top:16px">
+    <div class="txt">簡化 FCF 估值（永續成長 5%）：要求報酬 10% → <b>約 213 元</b>；8% → <b>約 356 元</b></div>
+    <div class="txt">判定 <span class="pill r" style="font-size:17px">高估</span> 比價帶上緣高 70% → <b class="g">不追價，240 元以下再分批</b></div>
+  </div>
+  <div class="foot"><span>上市未滿五年，以同業本益比區間取代自身五年區間</span><span>07 / 12</span></div>
+</section>
+
+<!-- 8 備案 敦陽科 -->
+<section class="slide" data-min="0.8">
+  <div class="tag">PLAN B ▸ 同一套算法</div>
+  <h1>現在就要買？<em>備案：敦陽科 2480</em></h1>
+  <div class="grid g4" style="flex:none">
+    <div class="card"><div class="k">EPS 近四季／預估</div><div class="big" style="font-size:32px">9.18 <small>/ 10.29</small></div></div>
+    <div class="card hl"><div class="k">本益比</div><div class="big" style="font-size:32px"><span class="g">19.8</span> <small>倍</small></div></div>
+    <div class="card"><div class="k">近一個月</div><div class="big" style="font-size:32px">−1.6<small>%</small></div></div>
+    <div class="card"><div class="k">現金殖利率</div><div class="big" style="font-size:32px">4.15<small>%</small></div></div>
+  </div>
+  <div class="card" style="margin-top:20px;padding-bottom:26px">
+    <div class="txt">合理價帶 ＝ <b class="g">9.18 × 17 ≈ 156 元 ～ 10.29 × 20 ≈ 206 元</b>（中位數約 181 元）</div>
+    <div class="band" id="band2"></div>
+  </div>
+  <div class="grid g2" style="flex:none;margin-top:16px">
+    <div class="txt">判定 <span class="pill g" style="font-size:17px">合理</span> 股價沒被炒作，新聞也沒有在追它</div>
+    <div class="txt"><span class="a">代價：</span>毛利率只有 23.1%，護城河靠效率，不如中華資安</div>
+  </div>
+  <div class="foot"><span>結論：現在要行動 → 分批買敦陽科；中華資安等回檔</span><span>08 / 12</span></div>
+</section>
+
+<!-- 9 步驟三 -->
+<section class="slide" data-min="2">
+  <div class="tag">STEP 03 ▸ 四種思考者壓力測試　＋ 指令⑧</div>
+  <h1>請 AI 挑毛病：<em>「現價 476.5 元該不該買？」</em></h1>
+  <div class="grid" style="grid-template-columns:1.6fr 1fr">
+    <table style="font-size:17px">
+      <tr><th class="l">思考者</th><th class="l">AI 的質疑</th><th class="l">判定</th></tr>
+      <tr><td><b>批判者</b></td><td class="l" style="font-family:var(--sans)">本益比 40 倍是同業兩倍，一個月漲 76%</td><td class="l verdict r">致命（以現價而言）</td></tr>
+      <tr><td><b>創意者</b></td><td class="l" style="font-family:var(--sans)">AI 自動化防禦普及，人力型服務會被降價？</td><td class="l verdict a">需觀察</td></tr>
+      <tr><td><b>溝通者</b></td><td class="l" style="font-family:var(--sans)">說不清「如果中華電信不給單怎麼辦」</td><td class="l verdict r">致命級雷點</td></tr>
+      <tr><td><b>互動者</b></td><td class="l" style="font-family:var(--sans)">景氣差時，企業會不會砍資安外包？</td><td class="l verdict g">過度擔心</td></tr>
+    </table>
+    <div class="card warn">
+      <h2 style="color:var(--amber)">營收 −20% 會怎樣？</h2>
+      <div class="k">營收</div><div class="big" style="font-size:28px">23.2 → 18.6 <small>億</small></div>
+      <div class="k" style="margin-top:8px">營業利益</div><div class="big" style="font-size:28px">5.56 → 3.43 <small>億</small> <span class="r" style="font-size:22px">−38%</span></div>
+      <div class="k" style="margin-top:8px">營業利益率</div><div class="big" style="font-size:28px">24.0 → 18.5 <small>%</small></div>
+      <p class="txt" style="margin-top:10px">仍然賺錢 → <b class="g">不致命</b>，但獲利掉得比營收兇</p>
+    </div>
+  </div>
+  <div class="foot"><span>假設營業費用不變｜客戶集中度待以年報關係人營收比重確認</span><span>09 / 12</span></div>
+</section>
+
+<!-- 10 步驟四 -->
+<section class="slide" data-min="1.5">
+  <div class="tag">STEP 04 ▸ AI 角色扮演質詢 ＋ Skill</div>
+  <h1>AI 當資深投資人，<em>我們被質詢</em></h1>
+  <div class="grid g2">
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="prompt"><span class="a">Q：</span>你說中華資安體質最好，為什麼不現在買？<br><span class="pr">A：</span>進場三道門只過一道，價格和新聞兩道都沒過。</div>
+      <div class="prompt"><span class="a">Q：</span>你的 EPS 是誰給的？<br><span class="pr">A：</span>Yahoo 資料，再用公開資訊觀測站核對。</div>
+      <p class="txt m">→ 每個數字都要說得出來源</p>
+    </div>
+    <div class="card hl">
+      <h2>把方法寫成 Skill</h2>
+      <div class="prompt" style="font-size:15px;line-height:1.7">skill/cyber-stock-analysis/<b class="g">SKILL.md</b><br>
+        <span class="m">├</span> 基本規則：只用提供的資料、標來源<br>
+        <span class="m">├</span> 步驟一：先把問題問對<br>
+        <span class="m">├</span> 步驟二：依序跑指令 ①–⑫<br>
+        <span class="m">├</span> 步驟三：四種思考者壓力測試<br>
+        <span class="m">├</span> 步驟四：進場三道門、三條紅線<br>
+        <span class="m">└</span> 固定輸出格式</div>
+      <p class="txt" style="margin-top:12px">換一家公司也用同一套 SOP → <b class="g">結果可以互相比較</b></p>
+    </div>
+  </div>
+  <div class="foot"><span>課堂步驟四：互動學習、把投資方法寫成 skill</span><span>10 / 12</span></div>
+</section>
+
+<!-- 11 行動 -->
+<section class="slide" data-min="1">
+  <div class="tag">ACTION ▸ 進場三道門　分批 1/3×3　三條紅線</div>
+  <h1>從分析到<em>行動</em></h1>
+  <div class="grid g2" style="flex:none">
+    <div class="card bad">
+      <h2>中華資安 → 觀察名單</h2>
+      <div class="gate"><span class="ic g">✓</span>① 六指標沒有高風險</div>
+      <div class="gate"><span class="ic r">✗</span>② 股價 ≤ 240 元（現價 476.5）</div>
+      <div class="gate"><span class="ic r">✗</span>③ 新聞情緒沒有過熱</div>
+      <p class="txt" style="margin-top:10px">條件成立後分批：<b class="mono">240 → 220 → 200</b></p>
+    </div>
+    <div class="card hl">
+      <h2>敦陽科 → 可以行動</h2>
+      <div class="gate"><span class="ic g">✓</span>① 六指標沒有高風險</div>
+      <div class="gate"><span class="ic g">✓</span>② 股價在價帶中間（181.5）</div>
+      <div class="gate"><span class="ic g">✓</span>③ 新聞沒有炒作</div>
+      <p class="txt" style="margin-top:10px">現在分批：<b class="mono">181 → 170 → 156</b></p>
+    </div>
+  </div>
+  <div class="grid g2" style="flex:none;margin-top:18px">
+    <div class="card"><div class="k">三條紅線（任一觸發就檢討出場）</div><div class="txt" style="margin-top:6px">營業利益率連兩季下滑｜自由現金流轉負｜跌破平均成本 15%</div></div>
+    <div class="card"><div class="k">執行與 AI 三戒</div><div class="txt" style="margin-top:6px">⑨ 每週巡檢、⑩ 每季體檢｜<b>不問明牌・要查證・不讓 AI 決定</b></div></div>
+  </div>
+  <div class="foot"><span>每份 1/3 資金</span><span>11 / 12</span></div>
+</section>
+
+<!-- 12 結論 -->
+<section class="slide" data-min="1">
+  <div class="tag">CONCLUSION</div>
+  <h1>資安股值得投資嗎？<em>要看是哪一家、什麼價格</em></h1>
+  <div class="grid g3" style="flex:none">
+    <div class="card"><div class="k">環節</div><div class="txt" style="margin-top:6px"><b>值得，但要挑</b><br><span class="m">多數是低毛利整合與代理，少數有護城河</span></div></div>
+    <div class="card bad"><div class="k">首選 中華資安</div><div class="txt" style="margin-top:6px"><b>合理價帶 201–281 元</b><br><span class="m">現價 476.5 高估 → 等 240 以下</span></div></div>
+    <div class="card hl"><div class="k">備案 敦陽科</div><div class="txt" style="margin-top:6px"><b>合理價帶 156–206 元</b><br><span class="m">現價 181.5 合理 → 現在可分批</span></div></div>
+  </div>
+  <div class="card" style="margin-top:22px;border-color:var(--cyan)">
+    <div class="k">這學期的心得</div>
+    <div class="big-q" style="margin-top:8px;font-size:28px">AI 最有用的不是給答案，<br>而是<span class="g">逼我們把問題問清楚、把資料查清楚</span>。</div>
+  </div>
+  <div class="foot"><span>本報告僅供課堂學習用途，不構成投資建議</span><span>12 / 12　謝謝大家</span></div>
+</section>
+
+</div></div>
+
+<div class="notes" id="notes"></div>
+<div class="help" id="help"><div>
+  <div><kbd>→ / 空白鍵</kbd>下一頁　<kbd>←</kbd>上一頁</div>
+  <div><kbd>N</kbd>顯示／隱藏講稿</div>
+  <div><kbd>T</kbd>開始／暫停計時（建議 15 分鐘）</div>
+  <div><kbd>F</kbd>全螢幕　<kbd>?</kbd>這個說明</div>
+</div></div>
+<div class="hud">
+  <button id="prev">←</button><span id="pg">1 / 12</span><button id="next">→</button>
+  <button id="bn">講稿 N</button><button id="bt">計時 T</button><button id="bf">全螢幕 F</button><button id="bh">?</button>
+</div>
+
+<script>
+const NOTES = [{"title": "開場（約 1 分鐘）", "paras": ["大家好，我們這組認領的環節是**資安**。這學期我們照著課堂的四個 AI 步驟，從「資安股會漲嗎」這種模糊的問題開始，一路做到財報健檢、估值、壓力測試和 AI 質詢。", "先講結論，回答期末的四個問題。第一，台股資安這個環節**值得投資，但要挑**；第二，體質最好的是**中華資安**；第三，它的合理價帶大約 **201 到 281 元**，但最近一個月股價從 270 元漲到 476.5 元，**現在明顯高估，我們不追價**；第四，最大的雷點是**估值過熱**，加上**客戶集中**在母公司中華電信集團和政府標案。如果現在就要買，我們的備案是價格合理的**敦陽科**。", "接下來說明我們是怎麼一步一步得到這個答案的。"]}, {"title": "一、步驟一：問對問題（約 1.5 分鐘）", "paras": ["一開始我們問 AI「資安股會漲嗎？」，這種問題 AI 只能回答「駭客攻擊增加、政府重視資安，長期看好」，聽起來很合理，但**完全沒辦法檢查**。", "所以我們把問題拆成三件事：**目標**是判斷公司的獲利體質；**限制**是只能用近三年的公開財報；**障礙**是 AI 常常分不清獲利來自本業還是業外。", "改寫後的指令是：「你是一位保守的證券分析師，只根據我提供的中華資安近三年財報，判斷它的獲利體質，結論只能是穩定、警戒、惡化三選一，並且**標註哪些數字你不確定**。」", "差別在於，第二種問法的答案可以被驗證：數字對不對、結論有沒有根據，我們都能回頭查。"]}, {"title": "二、步驟二：打造 AI 專業分身（約 2 分鐘）", "paras": ["AI 有三個硬限制：資料可能過時、會一本正經地編數字、而且不知道我們要看什麼。我們的解法是**自己準備資料給它**。", "第一，從公開資訊觀測站下載候選公司近三年的年報和財報，請 AI 每一章做摘要和關鍵字，再用視覺模型把營收結構圖、趨勢圖轉成文字，變成個股知識庫。", "第二，我們自己做了 **CYBER//SOC 網站**，用 Python 程式在交易時段每 15 分鐘抓一次 16 檔台美資安股的報價、基本面和新聞，當作即時資料來源。之後所有指令都加一句「**只根據我提供的資料回答**」。", "這樣做真的抓到錯誤：資料源裡偉康的毛利率是 0%，CrowdStrike 的本益比是 3,490 倍。前者是資料缺漏，後者是因為獲利接近零，本益比失真。如果直接丟給 AI，它會照單全收，所以我們把這些數字標成「不確定」，再回頭用財報核對。"]}, {"title": "三、體質健檢：會不會賺、錢有沒有進來（約 1.5 分鐘）", "paras": ["台股資安公司其實分成三種：做資安服務的、做系統整合的、代理國外產品的。我們用指令①、②、④幫 7 家公司做健檢。", "最明顯的差別在毛利率：**只有資安服務型的中華資安和安碁有 40% 以上**，代理商只有 12% 到 14%，等於大部分是在轉賣別人的產品。", "第二個重點是現金流。零壹、邁達特、華電網營收都在成長，但**自由現金流是負的**，邁達特甚至是負 22 億。營收在長、錢卻沒有真的進來，指令②判定為警戒或高風險，我們就不往下估值。", "第一輪篩選後，留下中華資安、安碁和敦陽科三家。"]}, {"title": "四、護城河、同業比較與新聞情緒（約 2 分鐘）", "paras": ["接著用指令⑥做同業比較。老師給的規則是「贏兩項以上」，結果中華資安贏毛利率和營業利益率，敦陽科贏報酬率和成長，**二比二平手**。", "所以我們用指令⑤的護城河四象限來決勝。中華資安是**高毛利又高報酬**，代表客戶願意付高價，屬於技術和信任型的護城河；敦陽科是低毛利、高報酬，靠的是營運效率，比較容易被同業追上。因此我們選**中華資安**。"]}, {"title": "四、護城河、同業比較與新聞情緒（約 2 分鐘）", "paras": ["最後用指令⑫看新聞。網站抓到近兩天 25 則台股資安新聞，**20 則正面**、3 則中性，只有 2 則負面，而且負面的都是在講「短線過熱、被列處置股」。標題寫中華資安「創天價」「領軍漲停」，股價一個月從 270 元漲到 476.5 元，漲了 76%。但財報上它的營收成長只有 14.6%，獲利數字並沒有變。**新聞情緒跑在基本面前面**，這是第一個警訊。"]}, {"title": "五、估值：現在的價格貴不貴（約 2 分鐘）", "paras": ["指令⑦原本要看近五年的本益比區間，但中華資安 2024 年才上市，歷史不夠，所以我們改用**台股資安同業的本益比**當參考。", "同業中位數大約 20 倍，中華資安現在是 40 倍，**貴了一倍**。用每股盈餘乘上 17 到 20 倍，算出合理價帶大約 **201 到 281 元**。12 月 16 日收盤 476.5 元，比價帶上緣還高七成，判定**高估**。", "我們也用自由現金流做簡化估值：要求報酬 10% 時只值 213 元左右，就算降到 8%、用最樂觀的假設，也只有 356 元，**還是比現價低**。所以結論是：公司好，但現在太貴，**不追價，等回到 240 元以下再分批買**。"]}, {"title": "五、估值：現在的價格貴不貴（約 2 分鐘）", "paras": ["那如果現在就要買呢？我們用同一套算法看同業比較時跟中華資安打平的**敦陽科**。它的本益比 19.8 倍，接近同業中位數，合理價帶大約 **156 到 206 元**，12 月 16 日收盤 181.5 元，剛好在中間，判定**合理**。", "而且它這一個月股價幾乎沒動，新聞也沒有在炒它，現金殖利率還有 4% 多。代價是毛利率只有 23%，護城河比中華資安弱。所以我們的備案是：**現在要行動，就分批買敦陽科；中華資安等回檔再說**。"]}, {"title": "六、步驟三：四種思考者壓力測試（約 2 分鐘）", "paras": ["步驟三是把我們的戰情表丟給 AI，請它同時扮演**批判、創意、溝通、互動**四種思考者，專門挑「現價該不該買」的毛病，而且每個質疑都要分成**致命**或**過度擔心**。", "批判者說本益比 40 倍、一個月漲了 76%，我們同意這在**現在的價格下是致命的**，但這是買點問題，不是公司問題。互動者站在客戶角度，問景氣差會不會砍資安預算，我們認為是過度擔心，因為資通安全管理法有強制要求。", "另一個被判為致命級的是溝通者的問題：我們說不清楚「**如果母公司中華電信不給單怎麼辦**」。這就是我們列的最大雷點。", "另外用指令⑧算營收減少兩成：營業利益會從 5.56 億掉到 3.43 億，**掉了 38%**，但還是賺錢。所以營收衰退不致命，只是獲利會比營收掉得更兇。"]}, {"title": "七、步驟四：AI 質詢，把方法寫成 Skill（約 1.5 分鐘）", "paras": ["步驟四是互動學習：我們請 AI 扮演一位資深投資人，針對我們的報告連續追問。它問得很直接，例如「你說中華資安體質最好，為什麼不現在買？」我們的回答是：進場有三道門，只有體質這道過了；價格比合理價上限高七成，新聞也一面倒過熱，兩道門都沒過。", "它也問「你的 EPS 是誰給的？」這題提醒我們，**每個數字都要能說出來源**。", "最後我們把整套方法寫成一個 **Skill**，也就是一份 AI 可以照著做的 SOP：先問對問題、只用提供的資料、依序跑 12 個指令、做四種思考者測試、最後用固定格式輸出。以後換一家公司，只要叫 AI 用這個 Skill，結果就能互相比較。"]}, {"title": "八、從分析到行動：進場與出場規則（約 1 分鐘）", "paras": ["我們把結論變成可以照做的規則。進場要過**三道門**：體質沒有高風險、股價在 240 元以下、新聞情緒沒有過熱。中華資安現在只過第一道，所以先放進觀察名單，等條件成立再分三份在 240、220、200 元買進。備案敦陽科三道門都過了，可以現在先買第一份，181 元左右，再往下 170 元、156 元各加一份。", "出場看**三條紅線**：營業利益率連續兩季下滑、自由現金流轉負、或跌破平均成本 15%，任何一條觸發就重新檢討。每週用指令⑨巡檢，每季用指令⑩體檢。", "整個過程我們守住 **AI 三戒**：不問明牌、一定查證、最後的決定由自己做，不讓 AI 決定。"]}, {"title": "結論（約 1 分鐘）", "paras": ["回到期末四個問題。台股資安這個環節**值得投資，但要挑**，因為大部分公司是低毛利的系統整合和代理，只有少數真的有護城河。體質最好的是**中華資安**，合理價帶大約 201 到 281 元，但現在 476.5 元明顯高估，所以我們**不追價**，等 240 元以下再分批；最大的雷點是**估值過熱和客戶集中**。如果現在就要行動，我們會分批買價格合理的**敦陽科**。", "這學期最大的收穫是：AI 最有用的地方不是直接給答案，而是**逼我們把問題問清楚、把資料查清楚**。它會算錯、會照單全收錯誤的資料，所以最後的判斷還是要靠自己。", "本報告僅供課堂學習用途，不構成投資建議。謝謝大家。"]}];
+const slides=[...document.querySelectorAll('.slide')];
+const deck=document.getElementById('deck');
+let i=Math.max(0,Math.min(slides.length-1,(parseInt(location.hash.slice(1))||1)-1));
+
+function fit(){const s=Math.min(innerWidth/1280,innerHeight/720);deck.style.transform=`translate(-50%,-50%) scale(${s})`;}
+addEventListener('resize',fit);fit();
+
+function show(n){
+  i=Math.max(0,Math.min(slides.length-1,n));
+  slides.forEach((s,k)=>s.classList.toggle('on',k===i));
+  document.getElementById('pg').textContent=`${i+1} / ${slides.length}`;
+  document.getElementById('bar').style.width=`${(i+1)/slides.length*100}%`;
+  history.replaceState(null,'','#'+(i+1));
+  const nt=NOTES[i]||{title:'',paras:[]};
+  document.getElementById('notes').innerHTML=`<div class="h">講稿 ▸ ${nt.title.replace(/（約.*?）/,"")}（${slides[i].dataset.min} 分鐘）</div>`+nt.paras.map(p=>`<p>${p.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}</p>`).join('');
+  tick();
+}
+
+// timer
+const plan=slides.map(s=>parseFloat(s.dataset.min));
+let t0=null,acc=0,timerOn=false,iv=null;
+const fmt=x=>{x=Math.max(0,Math.round(x));return `${String(Math.floor(x/60)).padStart(2,'0')}:${String(x%60).padStart(2,'0')}`};
+function elapsed(){return acc+(t0?(Date.now()-t0)/1000:0)}
+function tick(){
+  const el=document.getElementById('timer');
+  const target=plan.slice(0,i+1).reduce((a,b)=>a+b,0)*60;
+  const e=elapsed();
+  el.innerHTML=`⏱ ${fmt(e)}　本頁結束建議在 ${fmt(target)}　${e>target?'<span class="over">超時</span>':''}`;
+}
+function toggleTimer(){
+  const el=document.getElementById('timer');el.classList.add('on');
+  if(t0){acc=elapsed();t0=null;clearInterval(iv);}else{t0=Date.now();iv=setInterval(tick,500);}
+  tick();
+}
+
+addEventListener('keydown',e=>{
+  if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();show(i+1)}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();show(i-1)}
+  else if(e.key==='Home')show(0);else if(e.key==='End')show(slides.length-1);
+  else if(e.key==='n'||e.key==='N')document.getElementById('notes').classList.toggle('on');
+  else if(e.key==='t'||e.key==='T')toggleTimer();
+  else if(e.key==='f'||e.key==='F')toggleFs();
+  else if(e.key==='?')document.getElementById('help').classList.toggle('on');
+  else if(e.key==='Escape')document.getElementById('help').classList.remove('on');
+});
+function toggleFs(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+document.getElementById('prev').onclick=()=>show(i-1);
+document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('bn').onclick=()=>document.getElementById('notes').classList.toggle('on');
+document.getElementById('bt').onclick=toggleTimer;
+document.getElementById('bf').onclick=toggleFs;
+document.getElementById('bh').onclick=()=>document.getElementById('help').classList.toggle('on');
+document.getElementById('help').onclick=()=>document.getElementById('help').classList.remove('on');
+
+// price band
+function band(id,lo,hi,price,min,max,extra){
+  const pos=v=>`${(v-min)/(max-min)*100}%`;
+  const el=document.getElementById(id);
+  let h=`<div class="axis"></div><div class="zone" style="left:${pos(lo)};width:calc(${pos(hi)} - ${pos(lo)})"></div>`;
+  h+=`<div class="lb" style="left:${pos(lo)}">${lo}</div><div class="lb" style="left:${pos(hi)}">${hi}</div>`;
+  (extra||[]).forEach(([v,t,c])=>h+=`<div class="mk" style="left:${pos(v)};color:${c}">${t}<i></i></div>`);
+  h+=`<div class="mk" style="left:${pos(price)};color:var(--red)">現價 ${price}<i></i></div>`;
+  el.innerHTML=h;
+}
+band('band1',201,281,476.5,150,520,[[240,'進場線 240','var(--green)']]);
+band('band2',156,206,181.5,120,240,[]);
+document.querySelector('#band2 .mk').style.color='var(--amber)';
+
+// sparkline
+(function(){
+  const d=[["11-17", 287.0], ["11-18", 263.0], ["11-19", 268.0], ["11-20", 294.5], ["11-23", 270.0], ["11-24", 283.0], ["11-25", 311.0], ["11-26", 297.0], ["11-27", 291.5], ["11-30", 308.0], ["12-01", 338.0], ["12-02", 335.5], ["12-03", 369.0], ["12-04", 405.5], ["12-07", 384.5], ["12-08", 366.0], ["12-09", 392.5], ["12-10", 431.5], ["12-11", 416.0], ["12-14", 457.5], ["12-15", 464.0], ["12-16", 476.5]];
+  const W=560,H=250,P=34,min=240,max=500;
+  const x=k=>P+k*(W-P*2)/(d.length-1), y=v=>H-24-(v-min)/(max-min)*(H-44);
+  let path=d.map((p,k)=>`${k?'L':'M'}${x(k).toFixed(1)},${y(p[1]).toFixed(1)}`).join('');
+  let s=`<path d="${path} L${x(d.length-1)},${H-24} L${x(0)},${H-24}Z" fill="rgba(207,35,57,.10)"/>`;
+  s+=`<path d="${path}" fill="none" stroke="#cf2339" stroke-width="3"/>`;
+  [300,400,500].forEach(v=>s+=`<line x1="${P}" x2="${W-P}" y1="${y(v)}" y2="${y(v)}" stroke="#e2e8e5"/><text x="${P-6}" y="${y(v)+4}" fill="#62736c" font-size="12" text-anchor="end" font-family="JetBrains Mono">${v}</text>`);
+  const f=d[0],l=d[d.length-1],m=d.findIndex(p=>p[0]==='11-23');
+  s+=`<circle cx="${x(m)}" cy="${y(d[m][1])}" r="5" fill="#b86e00"/><text x="${x(m)}" y="${y(d[m][1])+22}" fill="#b86e00" font-size="13" text-anchor="middle" font-family="JetBrains Mono">11/23 270</text>`;
+  s+=`<circle cx="${x(d.length-1)}" cy="${y(l[1])}" r="5" fill="#cf2339"/><text x="${x(d.length-1)-6}" y="${y(l[1])-10}" fill="#0f1a16" font-size="14" text-anchor="end" font-family="JetBrains Mono">12/16 ${l[1]}</text>`;
+  document.getElementById('spark').innerHTML=s;
+})();
+
+show(i);
+</script>
+</body>
+</html>
