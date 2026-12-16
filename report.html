@@ -109,10 +109,10 @@ tr.dim td{opacity:.55}
   <div class="answers">
     <div class="card"><div class="n">Q1 環節值不值得投資</div><div class="v">值得，但要挑</div><div class="d">多數台股資安是低毛利的整合與代理</div></div>
     <div class="card hl"><div class="n">Q2 買哪一家</div><div class="v">首選 中華資安 <span class="m mono" style="font-size:18px">7765</span></div><div class="d">備案：現價就能行動的 敦陽科 2480</div></div>
-    <div class="card"><div class="n">Q3 合理價帶</div><div class="v mono">201–281 <small style="font-size:16px;color:var(--muted)">元</small></div><div class="d">現價 <b class="r">476.5</b> 元 → 高估，不追價</div></div>
-    <div class="card bad"><div class="n">Q4 最大雷點</div><div class="v">估值過熱＋客戶集中</div><div class="d">本益比 40 倍；客戶集中在中華電信集團與政府</div></div>
+    <div class="card"><div class="n">Q3 合理價帶</div><div class="v mono">199–281 <small style="font-size:16px;color:var(--muted)">元</small></div><div class="d">現價 <b class="r">476.5</b> 元 → 高估，不追價</div></div>
+    <div class="card bad"><div class="n">Q4 最大雷點</div><div class="v">估值過熱</div><div class="d">本益比 41 倍；另需觀察：母公司中華電信占營收 17%</div></div>
   </div>
-  <div class="foot"><span>資料：CYBER//SOC 網站（Yahoo Finance）2026-12-16</span><span>01 / 12</span></div>
+  <div class="foot"><span>財務數字：公開資訊觀測站財報｜股價：2026-12-16 收盤</span><span>01 / 12</span></div>
 </section>
 
 <!-- 2 步驟一 -->
@@ -152,44 +152,46 @@ tr.dim td{opacity:.55}
     <div class="card hl">
       <h2>知識庫 = 年報 ＋ 自製網站</h2>
       <ul class="list" style="font-size:18px">
-        <li>公開資訊觀測站 近三年年報、財報 → 每章摘要＋關鍵字</li>
-        <li>營收結構圖、趨勢圖 → 視覺模型轉成文字</li>
+        <li><b>公開資訊觀測站</b>：7 家公司近三年財報＋今年前三季，共 <b>105 份</b></li>
+        <li>中華資安 2025 年報 → 營收結構、主要客戶</li>
         <li><b class="g">CYBER//SOC</b>：16 檔台美資安股＋ETF，交易時段每 15 分鐘自動更新報價、基本面、新聞</li>
         <li>鐵則：<b class="a">「只根據我提供的資料回答」</b></li>
       </ul>
     </div>
     <div class="card warn">
-      <h2 class="a" style="color:var(--amber)">真的抓到資料錯誤</h2>
-      <table>
-        <tr><th class="l">股票</th><th>資料源顯示</th><th class="l">原因</th></tr>
-        <tr><td>偉康</td><td class="r">毛利率 0%</td><td class="l">資料缺漏</td></tr>
-        <tr><td>CrowdStrike</td><td class="r">本益比 3,490 倍</td><td class="l">獲利接近零而失真</td></tr>
+      <h2 class="a" style="color:var(--amber)">Yahoo 資料 vs 財報</h2>
+      <table style="font-size:16px">
+        <tr><th class="l">項目</th><th>Yahoo</th><th>財報</th></tr>
+        <tr><td>利潤率、ROE、營收成長</td><td colspan="2" style="text-align:center" class="g">7 家全部相符</td></tr>
+        <tr><td>中華資安 自由現金流</td><td class="r">4.1 億</td><td class="g">5.3 億</td></tr>
+        <tr><td>安碁 自由現金流</td><td class="r">3.1 億</td><td class="g">12.1 億</td></tr>
+        <tr><td>偉康 毛利率</td><td class="r">0%</td><td class="l">資料缺漏</td></tr>
       </table>
-      <p class="txt" style="margin-top:14px">直接丟給 AI 會照單全收 → 標成「<b class="a">不確定</b>」，回頭用財報核對</p>
+      <p class="txt" style="margin-top:12px">對不上的 → <b class="a">一律改用財報數字</b></p>
     </div>
   </div>
-  <div class="foot"><span>課堂步驟二：AI 三大硬限制、公開資訊觀測站資料下載、年報圖表</span><span>03 / 12</span></div>
+  <div class="foot"><span>原始資料：research/mops/｜核對明細：research/核對報告.md</span><span>03 / 12</span></div>
 </section>
 
 <!-- 4 體質健檢 -->
 <section class="slide" data-min="1.5">
-  <div class="tag">CHECK ▸ 指令① 獲利體質　② 現金流　④ 六指標</div>
+  <div class="tag">CHECK ▸ 指令① 獲利體質　② 現金流　③ 負債　④ 六指標</div>
   <h1>會不會賺？<em>錢有沒有真的進來？</em></h1>
-  <table>
-    <tr><th class="l">公司</th><th class="l">類型</th><th>毛利率</th><th>營業利益率</th><th>ROE</th><th>營收成長</th><th>自由現金流</th><th class="l">判定</th></tr>
-    <tr class="hl"><td>中華資安</td><td class="l">資安服務</td><td class="g">45.9%</td><td class="g">24.0%</td><td>23.9%</td><td>14.6%</td><td>+4.1 億</td><td class="l verdict g">健康</td></tr>
-    <tr class="hl"><td>安碁資訊</td><td class="l">資安服務</td><td class="g">40.7%</td><td>15.2%</td><td>11.0%</td><td>8.6%</td><td>+3.1 億</td><td class="l verdict g">健康</td></tr>
-    <tr class="hl"><td>敦陽科</td><td class="l">系統整合</td><td>23.1%</td><td>11.5%</td><td>28.7%</td><td>30.9%</td><td>+6.0 億</td><td class="l verdict g">健康</td></tr>
-    <tr><td>精誠</td><td class="l">系統整合</td><td>18.7%</td><td class="a">3.4%</td><td>15.2%</td><td>50.7%</td><td>+38.4 億</td><td class="l verdict a">警戒（利潤薄）</td></tr>
-    <tr class="dim"><td>華電網</td><td class="l">系統整合</td><td>18.4%</td><td>2.9%</td><td>5.9%</td><td>32.5%</td><td class="r">−4.3 億</td><td class="l verdict a">警戒</td></tr>
-    <tr class="dim"><td>零壹</td><td class="l">代理商</td><td>12.1%</td><td>6.1%</td><td>22.2%</td><td>47.3%</td><td class="r">−3.3 億</td><td class="l verdict a">警戒</td></tr>
-    <tr class="dim"><td>邁達特</td><td class="l">代理商</td><td>14.1%</td><td>3.0%</td><td>9.6%</td><td>13.7%</td><td class="r">−22.2 億</td><td class="l verdict r">高風險</td></tr>
+  <table style="font-size:16px">
+    <tr><th class="l">公司</th><th class="l">類型</th><th>毛利率</th><th>營益率</th><th>ROE</th><th>營收成長</th><th>自由現金流<br>近四季</th><th>近三年</th><th>負債比</th><th class="l">判定</th></tr>
+    <tr class="hl"><td>中華資安</td><td class="l">資安服務</td><td class="g">45.9%</td><td class="g">24.0%</td><td>23.9%</td><td>14.6%</td><td>+5.3 億</td><td class="g">正正正</td><td>28%</td><td class="l verdict g">健康</td></tr>
+    <tr class="hl"><td>安碁資訊</td><td class="l">資安服務</td><td class="g">40.7%</td><td>15.2%</td><td>11.0%</td><td>8.6%</td><td>+12.1 億</td><td class="g">正正正</td><td>32%</td><td class="l verdict g">健康</td></tr>
+    <tr class="hl"><td>敦陽科</td><td class="l">系統整合</td><td>23.1%</td><td>11.5%</td><td>28.7%</td><td>30.9%</td><td>+9.1 億</td><td>正<span class="r">負</span>正</td><td class="a">69%</td><td class="l verdict g">健康<span class="a" style="font-size:13px">（負債需觀察）</span></td></tr>
+    <tr><td>精誠</td><td class="l">系統整合</td><td>18.7%</td><td class="a">3.4%</td><td>14.8%</td><td>50.7%</td><td>+37.6 億</td><td>正<span class="r">負負</span></td><td>55%</td><td class="l verdict a">警戒<span style="font-size:13px">（四成獲利是業外）</span></td></tr>
+    <tr class="dim"><td>華電網</td><td class="l">系統整合</td><td>18.4%</td><td>2.9%</td><td>6.1%</td><td>32.5%</td><td class="r">−4.9 億</td><td>正<span class="r">負</span>正</td><td>60%</td><td class="l verdict a">警戒</td></tr>
+    <tr class="dim"><td>零壹</td><td class="l">代理商</td><td>12.1%</td><td>6.1%</td><td>22.4%</td><td>47.3%</td><td class="r">−2.4 億</td><td class="g">正正正</td><td>65%</td><td class="l verdict a">警戒<span style="font-size:13px">（近四季轉負）</span></td></tr>
+    <tr class="dim"><td>邁達特</td><td class="l">代理商</td><td>14.1%</td><td>3.0%</td><td>10.6%</td><td>13.7%</td><td class="r">−17.5 億</td><td><span class="r">負</span>正正</td><td>68%</td><td class="l verdict r">高風險</td></tr>
   </table>
-  <div class="grid g2" style="flex:none;margin-top:18px">
+  <div class="grid g2" style="flex:none;margin-top:16px">
     <div class="txt">只有<b class="g">資安服務型</b>毛利率 40% 以上；代理商只有 12–14%</div>
-    <div class="txt">營收在長、<b class="r">錢沒進來</b>（自由現金流為負）→ 不進入估值</div>
+    <div class="txt">只看近四季會誤判：零壹前三年現金流<b class="g">都是正的</b></div>
   </div>
-  <div class="foot"><span>偉康資料不足排除｜負債比、流動比率（指令③）待用財報補上</span><span>04 / 12</span></div>
+  <div class="foot"><span>公開資訊觀測站財報｜近三年＝2023／2024／2025｜負債比為 2026/9/30｜偉康資料不足排除</span><span>04 / 12</span></div>
 </section>
 
 <!-- 5 同業 + 護城河 -->
@@ -270,20 +272,20 @@ tr.dim td{opacity:.55}
   <div class="tag">VALUATION ▸ 指令⑦ 估值與進場區</div>
   <h1>中華資安：好公司，<em class="r" style="color:var(--red);text-shadow:none">但現在太貴</em></h1>
   <div class="grid g4" style="flex:none">
-    <div class="card"><div class="k">EPS 近四季／預估</div><div class="big" style="font-size:32px">11.83 <small>/ 14.03</small></div></div>
-    <div class="card bad"><div class="k">本益比</div><div class="big" style="font-size:32px"><span class="r">40.3</span> <small>倍</small></div></div>
-    <div class="card"><div class="k">同業中位數</div><div class="big" style="font-size:32px">19.7 <small>倍</small></div></div>
-    <div class="card"><div class="k">FCF 殖利率</div><div class="big" style="font-size:32px">2.1<small>%</small></div></div>
+    <div class="card"><div class="k">EPS 近四季／預估</div><div class="big" style="font-size:32px">11.70 <small>/ 14.03</small></div></div>
+    <div class="card bad"><div class="k">本益比</div><div class="big" style="font-size:32px"><span class="r">40.7</span> <small>倍</small></div></div>
+    <div class="card"><div class="k">同業中位數</div><div class="big" style="font-size:32px">19.4 <small>倍</small></div></div>
+    <div class="card"><div class="k">FCF 殖利率</div><div class="big" style="font-size:32px">2.8<small>%</small></div></div>
   </div>
   <div class="card" style="margin-top:20px;padding-bottom:26px">
-    <div class="txt">合理價帶 ＝ EPS × 17～20 倍 → <b class="g">11.83 × 17 ≈ 201 元 ～ 14.03 × 20 ≈ 281 元</b></div>
+    <div class="txt">合理價帶 ＝ EPS × 17～20 倍 → <b class="g">11.70 × 17 ≈ 199 元 ～ 14.03 × 20 ≈ 281 元</b></div>
     <div class="band" id="band1"></div>
   </div>
   <div class="grid g2" style="flex:none;margin-top:16px">
-    <div class="txt">簡化 FCF 估值（永續成長 5%）：要求報酬 10% → <b>約 213 元</b>；8% → <b>約 356 元</b></div>
+    <div class="txt">簡化 FCF 估值（財報 5.33 億，永續成長 5%）：要求報酬 10% → <b>約 275 元</b>；8% → <b>約 459 元</b></div>
     <div class="txt">判定 <span class="pill r" style="font-size:17px">高估</span> 比價帶上緣高 70% → <b class="g">不追價，240 元以下再分批</b></div>
   </div>
-  <div class="foot"><span>上市未滿五年，以同業本益比區間取代自身五年區間</span><span>07 / 12</span></div>
+  <div class="foot"><span>EPS 近四季來自財報；明年預估 14.03 元為 Yahoo 分析師預估｜上市未滿五年，以同業本益比區間取代</span><span>07 / 12</span></div>
 </section>
 
 <!-- 8 備案 敦陽科 -->
@@ -291,18 +293,18 @@ tr.dim td{opacity:.55}
   <div class="tag">PLAN B ▸ 同一套算法</div>
   <h1>現在就要買？<em>備案：敦陽科 2480</em></h1>
   <div class="grid g4" style="flex:none">
-    <div class="card"><div class="k">EPS 近四季／預估</div><div class="big" style="font-size:32px">9.18 <small>/ 10.29</small></div></div>
-    <div class="card hl"><div class="k">本益比</div><div class="big" style="font-size:32px"><span class="g">19.8</span> <small>倍</small></div></div>
+    <div class="card"><div class="k">EPS 近四季／預估</div><div class="big" style="font-size:32px">9.25 <small>/ 10.29</small></div></div>
+    <div class="card hl"><div class="k">本益比</div><div class="big" style="font-size:32px"><span class="g">19.6</span> <small>倍</small></div></div>
     <div class="card"><div class="k">近一個月</div><div class="big" style="font-size:32px">−1.6<small>%</small></div></div>
-    <div class="card"><div class="k">現金殖利率</div><div class="big" style="font-size:32px">4.15<small>%</small></div></div>
+    <div class="card"><div class="k">現金殖利率</div><div class="big" style="font-size:32px">4.3<small>%</small></div></div>
   </div>
   <div class="card" style="margin-top:20px;padding-bottom:26px">
-    <div class="txt">合理價帶 ＝ <b class="g">9.18 × 17 ≈ 156 元 ～ 10.29 × 20 ≈ 206 元</b>（中位數約 181 元）</div>
+    <div class="txt">合理價帶 ＝ <b class="g">9.25 × 17 ≈ 157 元 ～ 10.29 × 20 ≈ 206 元</b>（中位數約 181 元）</div>
     <div class="band" id="band2"></div>
   </div>
   <div class="grid g2" style="flex:none;margin-top:16px">
     <div class="txt">判定 <span class="pill g" style="font-size:17px">合理</span> 股價沒被炒作，新聞也沒有在追它</div>
-    <div class="txt"><span class="a">代價：</span>毛利率只有 23.1%，護城河靠效率，不如中華資安</div>
+    <div class="txt"><span class="a">代價：</span>毛利率 23.1%、護城河靠效率；負債比 69%（多為預收款與應付帳款）需觀察</div>
   </div>
   <div class="foot"><span>結論：現在要行動 → 分批買敦陽科；中華資安等回檔</span><span>08 / 12</span></div>
 </section>
@@ -314,9 +316,9 @@ tr.dim td{opacity:.55}
   <div class="grid" style="grid-template-columns:1.6fr 1fr">
     <table style="font-size:17px">
       <tr><th class="l">思考者</th><th class="l">AI 的質疑</th><th class="l">判定</th></tr>
-      <tr><td><b>批判者</b></td><td class="l" style="font-family:var(--sans)">本益比 40 倍是同業兩倍，一個月漲 76%</td><td class="l verdict r">致命（以現價而言）</td></tr>
+      <tr><td><b>批判者</b></td><td class="l" style="font-family:var(--sans)">本益比 41 倍是同業兩倍，一個月漲 76%</td><td class="l verdict r">致命（以現價而言）</td></tr>
       <tr><td><b>創意者</b></td><td class="l" style="font-family:var(--sans)">AI 自動化防禦普及，人力型服務會被降價？</td><td class="l verdict a">需觀察</td></tr>
-      <tr><td><b>溝通者</b></td><td class="l" style="font-family:var(--sans)">說不清「如果中華電信不給單怎麼辦」</td><td class="l verdict r">致命級雷點</td></tr>
+      <tr><td><b>溝通者</b></td><td class="l" style="font-family:var(--sans)">「如果中華電信不給單怎麼辦？」<br><span class="m" style="font-size:14px">年報 p.87：中華電信占 2025 年營收 17.3%（前一年 25.5%）</span></td><td class="l verdict a">需觀察<br><span style="font-size:13px">全失去≈營收 −17%</span></td></tr>
       <tr><td><b>互動者</b></td><td class="l" style="font-family:var(--sans)">景氣差時，企業會不會砍資安外包？</td><td class="l verdict g">過度擔心</td></tr>
     </table>
     <div class="card warn">
@@ -327,7 +329,7 @@ tr.dim td{opacity:.55}
       <p class="txt" style="margin-top:10px">仍然賺錢 → <b class="g">不致命</b>，但獲利掉得比營收兇</p>
     </div>
   </div>
-  <div class="foot"><span>假設營業費用不變｜客戶集中度待以年報關係人營收比重確認</span><span>09 / 12</span></div>
+  <div class="foot"><span>假設營業費用不變｜營收、利益為財報近四季數字</span><span>09 / 12</span></div>
 </section>
 
 <!-- 10 步驟四 -->
@@ -337,7 +339,7 @@ tr.dim td{opacity:.55}
   <div class="grid g2">
     <div style="display:flex;flex-direction:column;gap:14px">
       <div class="prompt"><span class="a">Q：</span>你說中華資安體質最好，為什麼不現在買？<br><span class="pr">A：</span>進場三道門只過一道，價格和新聞兩道都沒過。</div>
-      <div class="prompt"><span class="a">Q：</span>你的 EPS 是誰給的？<br><span class="pr">A：</span>Yahoo 資料，再用公開資訊觀測站核對。</div>
+      <div class="prompt"><span class="a">Q：</span>你的 EPS 是誰給的？<br><span class="pr">A：</span>公開資訊觀測站財報：近四季 11.70 元（Yahoo 反推 11.83 元）。</div>
       <p class="txt m">→ 每個數字都要說得出來源</p>
     </div>
     <div class="card hl">
@@ -372,7 +374,7 @@ tr.dim td{opacity:.55}
       <div class="gate"><span class="ic g">✓</span>① 六指標沒有高風險</div>
       <div class="gate"><span class="ic g">✓</span>② 股價在價帶中間（181.5）</div>
       <div class="gate"><span class="ic g">✓</span>③ 新聞沒有炒作</div>
-      <p class="txt" style="margin-top:10px">現在分批：<b class="mono">181 → 170 → 156</b></p>
+      <p class="txt" style="margin-top:10px">現在分批：<b class="mono">181 → 170 → 157</b></p>
     </div>
   </div>
   <div class="grid g2" style="flex:none;margin-top:18px">
@@ -388,8 +390,8 @@ tr.dim td{opacity:.55}
   <h1>資安股值得投資嗎？<em>要看是哪一家、什麼價格</em></h1>
   <div class="grid g3" style="flex:none">
     <div class="card"><div class="k">環節</div><div class="txt" style="margin-top:6px"><b>值得，但要挑</b><br><span class="m">多數是低毛利整合與代理，少數有護城河</span></div></div>
-    <div class="card bad"><div class="k">首選 中華資安</div><div class="txt" style="margin-top:6px"><b>合理價帶 201–281 元</b><br><span class="m">現價 476.5 高估 → 等 240 以下</span></div></div>
-    <div class="card hl"><div class="k">備案 敦陽科</div><div class="txt" style="margin-top:6px"><b>合理價帶 156–206 元</b><br><span class="m">現價 181.5 合理 → 現在可分批</span></div></div>
+    <div class="card bad"><div class="k">首選 中華資安</div><div class="txt" style="margin-top:6px"><b>合理價帶 199–281 元</b><br><span class="m">現價 476.5 高估 → 等 240 以下</span></div></div>
+    <div class="card hl"><div class="k">備案 敦陽科</div><div class="txt" style="margin-top:6px"><b>合理價帶 157–206 元</b><br><span class="m">現價 181.5 合理 → 現在可分批</span></div></div>
   </div>
   <div class="card" style="margin-top:22px;border-color:var(--cyan)">
     <div class="k">這學期的心得</div>
@@ -413,7 +415,7 @@ tr.dim td{opacity:.55}
 </div>
 
 <script>
-const NOTES = [{"title": "開場（約 1 分鐘）", "paras": ["大家好，我們這組認領的環節是**資安**。這學期我們照著課堂的四個 AI 步驟，從「資安股會漲嗎」這種模糊的問題開始，一路做到財報健檢、估值、壓力測試和 AI 質詢。", "先講結論，回答期末的四個問題。第一，台股資安這個環節**值得投資，但要挑**；第二，體質最好的是**中華資安**；第三，它的合理價帶大約 **201 到 281 元**，但最近一個月股價從 270 元漲到 476.5 元，**現在明顯高估，我們不追價**；第四，最大的雷點是**估值過熱**，加上**客戶集中**在母公司中華電信集團和政府標案。如果現在就要買，我們的備案是價格合理的**敦陽科**。", "接下來說明我們是怎麼一步一步得到這個答案的。"]}, {"title": "一、步驟一：問對問題（約 1.5 分鐘）", "paras": ["一開始我們問 AI「資安股會漲嗎？」，這種問題 AI 只能回答「駭客攻擊增加、政府重視資安，長期看好」，聽起來很合理，但**完全沒辦法檢查**。", "所以我們把問題拆成三件事：**目標**是判斷公司的獲利體質；**限制**是只能用近三年的公開財報；**障礙**是 AI 常常分不清獲利來自本業還是業外。", "改寫後的指令是：「你是一位保守的證券分析師，只根據我提供的中華資安近三年財報，判斷它的獲利體質，結論只能是穩定、警戒、惡化三選一，並且**標註哪些數字你不確定**。」", "差別在於，第二種問法的答案可以被驗證：數字對不對、結論有沒有根據，我們都能回頭查。"]}, {"title": "二、步驟二：打造 AI 專業分身（約 2 分鐘）", "paras": ["AI 有三個硬限制：資料可能過時、會一本正經地編數字、而且不知道我們要看什麼。我們的解法是**自己準備資料給它**。", "第一，從公開資訊觀測站下載候選公司近三年的年報和財報，請 AI 每一章做摘要和關鍵字，再用視覺模型把營收結構圖、趨勢圖轉成文字，變成個股知識庫。", "第二，我們自己做了 **CYBER//SOC 網站**，用 Python 程式在交易時段每 15 分鐘抓一次 16 檔台美資安股的報價、基本面和新聞，當作即時資料來源。之後所有指令都加一句「**只根據我提供的資料回答**」。", "這樣做真的抓到錯誤：資料源裡偉康的毛利率是 0%，CrowdStrike 的本益比是 3,490 倍。前者是資料缺漏，後者是因為獲利接近零，本益比失真。如果直接丟給 AI，它會照單全收，所以我們把這些數字標成「不確定」，再回頭用財報核對。"]}, {"title": "三、體質健檢：會不會賺、錢有沒有進來（約 1.5 分鐘）", "paras": ["台股資安公司其實分成三種：做資安服務的、做系統整合的、代理國外產品的。我們用指令①、②、④幫 7 家公司做健檢。", "最明顯的差別在毛利率：**只有資安服務型的中華資安和安碁有 40% 以上**，代理商只有 12% 到 14%，等於大部分是在轉賣別人的產品。", "第二個重點是現金流。零壹、邁達特、華電網營收都在成長，但**自由現金流是負的**，邁達特甚至是負 22 億。營收在長、錢卻沒有真的進來，指令②判定為警戒或高風險，我們就不往下估值。", "第一輪篩選後，留下中華資安、安碁和敦陽科三家。"]}, {"title": "四、護城河、同業比較與新聞情緒（約 2 分鐘）", "paras": ["接著用指令⑥做同業比較。老師給的規則是「贏兩項以上」，結果中華資安贏毛利率和營業利益率，敦陽科贏報酬率和成長，**二比二平手**。", "所以我們用指令⑤的護城河四象限來決勝。中華資安是**高毛利又高報酬**，代表客戶願意付高價，屬於技術和信任型的護城河；敦陽科是低毛利、高報酬，靠的是營運效率，比較容易被同業追上。因此我們選**中華資安**。"]}, {"title": "四、護城河、同業比較與新聞情緒（約 2 分鐘）", "paras": ["最後用指令⑫看新聞。網站抓到近兩天 25 則台股資安新聞，**20 則正面**、3 則中性，只有 2 則負面，而且負面的都是在講「短線過熱、被列處置股」。標題寫中華資安「創天價」「領軍漲停」，股價一個月從 270 元漲到 476.5 元，漲了 76%。但財報上它的營收成長只有 14.6%，獲利數字並沒有變。**新聞情緒跑在基本面前面**，這是第一個警訊。"]}, {"title": "五、估值：現在的價格貴不貴（約 2 分鐘）", "paras": ["指令⑦原本要看近五年的本益比區間，但中華資安 2024 年才上市，歷史不夠，所以我們改用**台股資安同業的本益比**當參考。", "同業中位數大約 20 倍，中華資安現在是 40 倍，**貴了一倍**。用每股盈餘乘上 17 到 20 倍，算出合理價帶大約 **201 到 281 元**。12 月 16 日收盤 476.5 元，比價帶上緣還高七成，判定**高估**。", "我們也用自由現金流做簡化估值：要求報酬 10% 時只值 213 元左右，就算降到 8%、用最樂觀的假設，也只有 356 元，**還是比現價低**。所以結論是：公司好，但現在太貴，**不追價，等回到 240 元以下再分批買**。"]}, {"title": "五、估值：現在的價格貴不貴（約 2 分鐘）", "paras": ["那如果現在就要買呢？我們用同一套算法看同業比較時跟中華資安打平的**敦陽科**。它的本益比 19.8 倍，接近同業中位數，合理價帶大約 **156 到 206 元**，12 月 16 日收盤 181.5 元，剛好在中間，判定**合理**。", "而且它這一個月股價幾乎沒動，新聞也沒有在炒它，現金殖利率還有 4% 多。代價是毛利率只有 23%，護城河比中華資安弱。所以我們的備案是：**現在要行動，就分批買敦陽科；中華資安等回檔再說**。"]}, {"title": "六、步驟三：四種思考者壓力測試（約 2 分鐘）", "paras": ["步驟三是把我們的戰情表丟給 AI，請它同時扮演**批判、創意、溝通、互動**四種思考者，專門挑「現價該不該買」的毛病，而且每個質疑都要分成**致命**或**過度擔心**。", "批判者說本益比 40 倍、一個月漲了 76%，我們同意這在**現在的價格下是致命的**，但這是買點問題，不是公司問題。互動者站在客戶角度，問景氣差會不會砍資安預算，我們認為是過度擔心，因為資通安全管理法有強制要求。", "另一個被判為致命級的是溝通者的問題：我們說不清楚「**如果母公司中華電信不給單怎麼辦**」。這就是我們列的最大雷點。", "另外用指令⑧算營收減少兩成：營業利益會從 5.56 億掉到 3.43 億，**掉了 38%**，但還是賺錢。所以營收衰退不致命，只是獲利會比營收掉得更兇。"]}, {"title": "七、步驟四：AI 質詢，把方法寫成 Skill（約 1.5 分鐘）", "paras": ["步驟四是互動學習：我們請 AI 扮演一位資深投資人，針對我們的報告連續追問。它問得很直接，例如「你說中華資安體質最好，為什麼不現在買？」我們的回答是：進場有三道門，只有體質這道過了；價格比合理價上限高七成，新聞也一面倒過熱，兩道門都沒過。", "它也問「你的 EPS 是誰給的？」這題提醒我們，**每個數字都要能說出來源**。", "最後我們把整套方法寫成一個 **Skill**，也就是一份 AI 可以照著做的 SOP：先問對問題、只用提供的資料、依序跑 12 個指令、做四種思考者測試、最後用固定格式輸出。以後換一家公司，只要叫 AI 用這個 Skill，結果就能互相比較。"]}, {"title": "八、從分析到行動：進場與出場規則（約 1 分鐘）", "paras": ["我們把結論變成可以照做的規則。進場要過**三道門**：體質沒有高風險、股價在 240 元以下、新聞情緒沒有過熱。中華資安現在只過第一道，所以先放進觀察名單，等條件成立再分三份在 240、220、200 元買進。備案敦陽科三道門都過了，可以現在先買第一份，181 元左右，再往下 170 元、156 元各加一份。", "出場看**三條紅線**：營業利益率連續兩季下滑、自由現金流轉負、或跌破平均成本 15%，任何一條觸發就重新檢討。每週用指令⑨巡檢，每季用指令⑩體檢。", "整個過程我們守住 **AI 三戒**：不問明牌、一定查證、最後的決定由自己做，不讓 AI 決定。"]}, {"title": "結論（約 1 分鐘）", "paras": ["回到期末四個問題。台股資安這個環節**值得投資，但要挑**，因為大部分公司是低毛利的系統整合和代理，只有少數真的有護城河。體質最好的是**中華資安**，合理價帶大約 201 到 281 元，但現在 476.5 元明顯高估，所以我們**不追價**，等 240 元以下再分批；最大的雷點是**估值過熱和客戶集中**。如果現在就要行動，我們會分批買價格合理的**敦陽科**。", "這學期最大的收穫是：**AI 很好用，但是要學會怎麼用，才能發揮最大價值**。像是把問題問清楚、只給它查證過的資料、請它挑自己的毛病。它也會算錯、會照單全收錯誤的資料，所以最後的判斷還是要靠自己。", "本報告僅供課堂學習用途，不構成投資建議。謝謝大家。"]}];
+const NOTES = [{"title": "開場（約 1 分鐘）", "paras": ["大家好，我們這組認領的環節是**資安**。這學期我們照著課堂的四個 AI 步驟，從「資安股會漲嗎」這種模糊的問題開始，一路做到財報健檢、估值、壓力測試和 AI 質詢。", "先講結論，回答期末的四個問題。第一，台股資安這個環節**值得投資，但要挑**；第二，體質最好的是**中華資安**；第三，它的合理價帶大約 **199 到 281 元**，但最近一個月股價從 270 元漲到 476.5 元，**現在明顯高估，我們不追價**；第四，最大的雷點是**估值過熱**，另外要觀察它對母公司中華電信的依賴。如果現在就要買，我們的備案是價格合理的**敦陽科**。", "接下來說明我們是怎麼一步一步得到這個答案的。"]}, {"title": "一、步驟一：問對問題（約 1.5 分鐘）", "paras": ["一開始我們問 AI「資安股會漲嗎？」，這種問題 AI 只能回答「駭客攻擊增加、政府重視資安，長期看好」，聽起來很合理，但**完全沒辦法檢查**。", "所以我們把問題拆成三件事：**目標**是判斷公司的獲利體質；**限制**是只能用近三年的公開財報；**障礙**是 AI 常常分不清獲利來自本業還是業外。", "改寫後的指令是：「你是一位保守的證券分析師，只根據我提供的中華資安近三年財報，判斷它的獲利體質，結論只能是穩定、警戒、惡化三選一，並且**標註哪些數字你不確定**。」", "差別在於，第二種問法的答案可以被驗證：數字對不對、結論有沒有根據，我們都能回頭查。"]}, {"title": "二、步驟二：打造 AI 專業分身（約 2 分鐘）", "paras": ["AI 有三個硬限制：資料可能過時、會一本正經地編數字、而且不知道我們要看什麼。我們的解法是**自己準備資料給它**。", "第一，我們從**公開資訊觀測站**抓了 7 家台股資安公司近三年的財報，加上今年前三季，一共 105 份，再加上中華資安 2025 年的年報，用程式整理成一個資料庫。", "第二，我們自己做了 **CYBER//SOC 網站**，用 Python 程式在交易時段每 15 分鐘抓一次 16 檔台美資安股的報價、基本面和新聞，當作即時資料來源。之後所有指令都加一句「**只根據我提供的資料回答**」。", "然後我們把網站的 Yahoo 資料和財報逐項核對。毛利率、利潤率、報酬率、營收成長、每股盈餘都對得上，但**自由現金流 7 家全部對不上**，例如中華資安 Yahoo 寫 4.1 億，財報算出來是 5.3 億。另外偉康的毛利率顯示 0%、CrowdStrike 本益比 3,490 倍，也都是資料源的問題。如果直接丟給 AI，它會照單全收，所以**後面所有財務數字都改用財報**。"]}, {"title": "三、體質健檢：會不會賺、錢有沒有進來（約 1.5 分鐘）", "paras": ["台股資安公司其實分成三種：做資安服務的、做系統整合的、代理國外產品的。我們用指令①、②、④幫 7 家公司做健檢。", "最明顯的差別在毛利率：**只有資安服務型的中華資安和安碁有 40% 以上**，代理商只有 12% 到 14%，等於大部分是在轉賣別人的產品。", "第二個重點是現金流。零壹、邁達特、華電網近四季的**自由現金流是負的**，邁達特負 17.5 億。不過我們用財報往回看三年，發現零壹前三年其實都是正的，近四季轉負是因為營收暴增 47%、先墊了貨款，所以判警戒，不是高風險。精誠則是稅前淨利有四成來自業外，本業賺得很薄。這些公司都不往下估值。", "第一輪篩選後，留下中華資安、安碁和敦陽科三家。要注意敦陽科的負債比升到 69%，主要是客戶預付款和應付帳款變多，有息借款只有 9.2 億，比現金 16.9 億少，所以列為需觀察。"]}, {"title": "四、護城河、同業比較與新聞情緒（約 2 分鐘）", "paras": ["接著用指令⑥做同業比較。老師給的規則是「贏兩項以上」，結果中華資安贏毛利率和營業利益率，敦陽科贏報酬率和成長，**二比二平手**。", "所以我們用指令⑤的護城河四象限來決勝。中華資安是**高毛利又高報酬**，代表客戶願意付高價，屬於技術和信任型的護城河；敦陽科是低毛利、高報酬，靠的是營運效率，比較容易被同業追上。因此我們選**中華資安**。"]}, {"title": "四、護城河、同業比較與新聞情緒（約 2 分鐘）", "paras": ["最後用指令⑫看新聞。網站抓到近兩天 25 則台股資安新聞，**20 則正面**、3 則中性，只有 2 則負面，而且負面的都是在講「短線過熱、被列處置股」。標題寫中華資安「創天價」「領軍漲停」，股價一個月從 270 元漲到 476.5 元，漲了 76%。但財報上它的營收成長只有 14.6%，獲利數字並沒有變。**新聞情緒跑在基本面前面**，這是第一個警訊。"]}, {"title": "五、估值：現在的價格貴不貴（約 2 分鐘）", "paras": ["指令⑦原本要看近五年的本益比區間，但中華資安 2024 年才上市，歷史不夠，所以我們改用**台股資安同業的本益比**當參考。", "同業中位數大約 19 倍，中華資安現在是 41 倍，**貴了一倍**。用財報的每股盈餘乘上 17 到 20 倍，算出合理價帶大約 **199 到 281 元**。12 月 16 日收盤 476.5 元，比價帶上緣還高七成，判定**高估**。", "我們也用自由現金流做簡化估值：要求報酬 10% 時只值 275 元左右，就算降到 8%、用最樂觀的假設，也只有 459 元，**還是比現價低**。所以結論是：公司好，但現在太貴，**不追價，等回到 240 元以下再分批買**。"]}, {"title": "五、估值：現在的價格貴不貴（約 2 分鐘）", "paras": ["那如果現在就要買呢？我們用同一套算法看同業比較時跟中華資安打平的**敦陽科**。它的本益比 19.6 倍，接近同業中位數，合理價帶大約 **157 到 206 元**，12 月 16 日收盤 181.5 元，剛好在中間，判定**合理**。", "而且它這一個月股價幾乎沒動，新聞也沒有在炒它，現金殖利率還有 4% 多。代價是毛利率只有 23%，護城河比中華資安弱，負債比也偏高，要持續觀察。所以我們的備案是：**現在要行動，就分批買敦陽科；中華資安等回檔再說**。"]}, {"title": "六、步驟三：四種思考者壓力測試（約 2 分鐘）", "paras": ["步驟三是把我們的戰情表丟給 AI，請它同時扮演**批判、創意、溝通、互動**四種思考者，專門挑「現價該不該買」的毛病，而且每個質疑都要分成**致命**或**過度擔心**。", "批判者說本益比 40 倍、一個月漲了 76%，我們同意這在**現在的價格下是致命的**，但這是買點問題，不是公司問題。互動者站在客戶角度，問景氣差會不會砍資安預算，我們認為是過度擔心，因為資通安全管理法有強制要求。", "溝通者問「**如果母公司中華電信不給單怎麼辦**」。我們一開始以為這是致命的，後來查了年報第 87 頁，中華電信只占 2025 年營收的 **17.3%**，而且比前一年的 25.5% 還低。就算全部失去，也只是營收少 17%，比下面的壓力測試還輕，所以改判**需觀察**。", "另外用指令⑧算營收減少兩成：營業利益會從 5.56 億掉到 3.43 億，**掉了 38%**，但還是賺錢。所以營收衰退不致命，只是獲利會比營收掉得更兇。"]}, {"title": "七、步驟四：AI 質詢，把方法寫成 Skill（約 1.5 分鐘）", "paras": ["步驟四是互動學習：我們請 AI 扮演一位資深投資人，針對我們的報告連續追問。它問得很直接，例如「你說中華資安體質最好，為什麼不現在買？」我們的回答是：進場有三道門，只有體質這道過了；價格比合理價上限高七成，新聞也一面倒過熱，兩道門都沒過。", "它也問「你的 EPS 是誰給的？」我們可以回答：公開資訊觀測站的財報，近四季 11.70 元。這題提醒我們，**每個數字都要能說出來源**。", "最後我們把整套方法寫成一個 **Skill**，也就是一份 AI 可以照著做的 SOP：先問對問題、只用提供的資料、依序跑 12 個指令、做四種思考者測試、最後用固定格式輸出。以後換一家公司，只要叫 AI 用這個 Skill，結果就能互相比較。"]}, {"title": "八、從分析到行動：進場與出場規則（約 1 分鐘）", "paras": ["我們把結論變成可以照做的規則。進場要過**三道門**：體質沒有高風險、股價在 240 元以下、新聞情緒沒有過熱。中華資安現在只過第一道，所以先放進觀察名單，等條件成立再分三份在 240、220、200 元買進。備案敦陽科三道門都過了，可以現在先買第一份，181 元左右，再往下 170 元、157 元各加一份。", "出場看**三條紅線**：營業利益率連續兩季下滑、自由現金流轉負、或跌破平均成本 15%，任何一條觸發就重新檢討。每週用指令⑨巡檢，每季用指令⑩體檢。", "整個過程我們守住 **AI 三戒**：不問明牌、一定查證、最後的決定由自己做，不讓 AI 決定。"]}, {"title": "結論（約 1 分鐘）", "paras": ["回到期末四個問題。台股資安這個環節**值得投資，但要挑**，因為大部分公司是低毛利的系統整合和代理，只有少數真的有護城河。體質最好的是**中華資安**，合理價帶大約 199 到 281 元，但現在 476.5 元明顯高估，所以我們**不追價**，等 240 元以下再分批；最大的雷點是**估值過熱**。如果現在就要行動，我們會分批買價格合理的**敦陽科**。", "這學期最大的收穫是：**AI 很好用，但是要學會怎麼用，才能發揮最大價值**。像是把問題問清楚、只給它查證過的資料、請它挑自己的毛病。它也會算錯、會照單全收錯誤的資料，所以最後的判斷還是要靠自己。", "本報告僅供課堂學習用途，不構成投資建議。謝謝大家。"]}];
 const slides=[...document.querySelectorAll('.slide')];
 const deck=document.getElementById('deck');
 let i=Math.max(0,Math.min(slides.length-1,(parseInt(location.hash.slice(1))||1)-1));
@@ -478,8 +480,8 @@ function band(id,lo,hi,price,min,max,extra){
   h+=`<div class="mk" style="left:${pos(price)};color:var(--red)">現價 ${price}<i></i></div>`;
   el.innerHTML=h;
 }
-band('band1',201,281,476.5,150,520,[[240,'進場線 240','var(--green)']]);
-band('band2',156,206,181.5,120,240,[]);
+band('band1',199,281,476.5,150,520,[[240,'進場線 240','var(--green)']]);
+band('band2',157,206,181.5,120,240,[]);
 document.querySelector('#band2 .mk').style.color='var(--amber)';
 
 // sparkline

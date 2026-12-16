@@ -8,3 +8,6 @@ __pycache__/
 *.docx
 ~$*
 gas/.clasp.json
+
+# 年報 PDF 與抽出的文字（公開資料，需要時重新下載）
+research/annual_report/
