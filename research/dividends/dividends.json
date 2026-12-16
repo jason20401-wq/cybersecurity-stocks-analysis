@@ -1,0 +1,704 @@
+{
+ "7765.TW": {
+  "zh": "中華資安",
+  "first_date": "2024-08-20",
+  "last": [
+   "2026-12-16",
+   461.0
+  ],
+  "events": [
+   {
+    "ex": "2025-07-18",
+    "cash": 9.2249,
+    "pre_close": 341.0,
+    "ex_close": 329.0,
+    "yield_at_ex": 2.71,
+    "fill_days": 9,
+    "fill_date": "2025-07-31"
+   },
+   {
+    "ex": "2026-06-18",
+    "cash": 9.6663,
+    "pre_close": 250.0,
+    "ex_close": 238.0,
+    "yield_at_ex": 3.87,
+    "fill_days": 100,
+    "fill_date": "2026-11-13"
+   }
+  ],
+  "splits": []
+ },
+ "6690.TWO": {
+  "zh": "安碁資訊",
+  "first_date": "2018-07-27",
+  "last": [
+   "2026-12-16",
+   315.5
+  ],
+  "events": [
+   {
+    "ex": "2019-07-15",
+    "cash": 2.7444,
+    "pre_close": 119.73,
+    "ex_close": 116.44,
+    "yield_at_ex": 2.29,
+    "fill_days": 1,
+    "fill_date": "2019-07-16"
+   },
+   {
+    "ex": "2020-08-20",
+    "cash": 2.7444,
+    "pre_close": 164.99,
+    "ex_close": 151.46,
+    "yield_at_ex": 1.66,
+    "fill_days": 2,
+    "fill_date": "2020-08-24"
+   },
+   {
+    "ex": "2021-08-19",
+    "cash": 3.1408,
+    "pre_close": 104.82,
+    "ex_close": 100.05,
+    "yield_at_ex": 3.0,
+    "fill_days": 4,
+    "fill_date": "2021-08-25"
+   },
+   {
+    "ex": "2022-05-27",
+    "cash": 3.5899,
+    "pre_close": 105.45,
+    "ex_close": 104.0,
+    "yield_at_ex": 3.4,
+    "fill_days": 2,
+    "fill_date": "2022-05-31"
+   },
+   {
+    "ex": "2023-06-01",
+    "cash": 4.3664,
+    "pre_close": 178.0,
+    "ex_close": 175.0,
+    "yield_at_ex": 2.45,
+    "fill_days": 24,
+    "fill_date": "2023-07-07"
+   },
+   {
+    "ex": "2024-06-06",
+    "cash": 5.0467,
+    "pre_close": 178.5,
+    "ex_close": 173.5,
+    "yield_at_ex": 2.83,
+    "fill_days": 16,
+    "fill_date": "2024-07-01"
+   },
+   {
+    "ex": "2025-07-03",
+    "cash": 6.0,
+    "pre_close": 179.0,
+    "ex_close": 177.5,
+    "yield_at_ex": 3.35,
+    "fill_days": 27,
+    "fill_date": "2025-08-12"
+   },
+   {
+    "ex": "2026-06-25",
+    "cash": 9.0,
+    "pre_close": 173.5,
+    "ex_close": 166.0,
+    "yield_at_ex": 5.19,
+    "fill_days": 56,
+    "fill_date": "2026-09-14"
+   }
+  ],
+  "splits": [
+   [
+    "2020-08-20",
+    1.02
+   ],
+   [
+    "2021-08-19",
+    1.02
+   ]
+  ]
+ },
+ "2480.TW": {
+  "zh": "敦陽科",
+  "first_date": "2015-01-05",
+  "last": [
+   "2026-12-16",
+   184.5
+  ],
+  "events": [
+   {
+    "ex": "2015-07-23",
+    "cash": 2.0,
+    "pre_close": 28.55,
+    "ex_close": 26.5,
+    "yield_at_ex": 7.01,
+    "fill_days": 344,
+    "fill_date": "2016-12-13"
+   },
+   {
+    "ex": "2016-06-30",
+    "cash": 0.2,
+    "pre_close": 27.05,
+    "ex_close": 25.1,
+    "yield_at_ex": 0.74,
+    "fill_days": 104,
+    "fill_date": "2016-11-28"
+   },
+   {
+    "ex": "2017-06-22",
+    "cash": 1.94,
+    "pre_close": 31.85,
+    "ex_close": 29.6,
+    "yield_at_ex": 6.09,
+    "fill_days": 53,
+    "fill_date": "2017-09-05"
+   },
+   {
+    "ex": "2018-06-14",
+    "cash": 2.62,
+    "pre_close": 42.85,
+    "ex_close": 39.8,
+    "yield_at_ex": 6.11,
+    "fill_days": 165,
+    "fill_date": "2019-02-18"
+   },
+   {
+    "ex": "2019-06-27",
+    "cash": 3.42,
+    "pre_close": 54.7,
+    "ex_close": 51.4,
+    "yield_at_ex": 6.25,
+    "fill_days": 25,
+    "fill_date": "2019-08-01"
+   },
+   {
+    "ex": "2020-06-18",
+    "cash": 4.45,
+    "pre_close": 72.7,
+    "ex_close": 68.6,
+    "yield_at_ex": 6.12,
+    "fill_days": 213,
+    "fill_date": "2021-05-07"
+   },
+   {
+    "ex": "2021-06-24",
+    "cash": 4.3,
+    "pre_close": 71.5,
+    "ex_close": 67.7,
+    "yield_at_ex": 6.01,
+    "fill_days": 94,
+    "fill_date": "2021-11-08"
+   },
+   {
+    "ex": "2022-06-23",
+    "cash": 5.62,
+    "pre_close": 89.1,
+    "ex_close": 85.3,
+    "yield_at_ex": 6.31,
+    "fill_days": 35,
+    "fill_date": "2022-08-11"
+   },
+   {
+    "ex": "2023-06-15",
+    "cash": 6.26,
+    "pre_close": 124.5,
+    "ex_close": 120.0,
+    "yield_at_ex": 5.03,
+    "fill_days": 28,
+    "fill_date": "2023-07-27"
+   },
+   {
+    "ex": "2024-06-20",
+    "cash": 6.64,
+    "pre_close": 127.0,
+    "ex_close": 121.5,
+    "yield_at_ex": 5.23,
+    "fill_days": 76,
+    "fill_date": "2024-10-14"
+   },
+   {
+    "ex": "2025-06-18",
+    "cash": 7.422,
+    "pre_close": 156.5,
+    "ex_close": 152.5,
+    "yield_at_ex": 4.74,
+    "fill_days": 7,
+    "fill_date": "2025-06-27"
+   },
+   {
+    "ex": "2026-06-16",
+    "cash": 7.8,
+    "pre_close": 156.5,
+    "ex_close": 147.0,
+    "yield_at_ex": 4.98,
+    "fill_days": 11,
+    "fill_date": "2026-07-02"
+   }
+  ],
+  "splits": []
+ },
+ "6214.TW": {
+  "zh": "精誠",
+  "first_date": "2015-01-05",
+  "last": [
+   "2026-12-16",
+   183.0
+  ],
+  "events": [
+   {
+    "ex": "2015-07-13",
+    "cash": 4.977,
+    "pre_close": 62.0,
+    "ex_close": 61.2,
+    "yield_at_ex": 8.03,
+    "fill_days": 4,
+    "fill_date": "2015-07-17"
+   },
+   {
+    "ex": "2016-07-14",
+    "cash": 2.5,
+    "pre_close": 58.8,
+    "ex_close": 53.4,
+    "yield_at_ex": 4.25,
+    "fill_days": 110,
+    "fill_date": "2016-12-20"
+   },
+   {
+    "ex": "2017-07-13",
+    "cash": 3.5,
+    "pre_close": 63.8,
+    "ex_close": 59.5,
+    "yield_at_ex": 5.49,
+    "fill_days": 175,
+    "fill_date": "2018-03-30"
+   },
+   {
+    "ex": "2018-07-16",
+    "cash": 5.0,
+    "pre_close": 66.9,
+    "ex_close": 62.5,
+    "yield_at_ex": 7.47,
+    "fill_days": 166,
+    "fill_date": "2019-03-22"
+   },
+   {
+    "ex": "2019-07-11",
+    "cash": 5.0,
+    "pre_close": 77.3,
+    "ex_close": 73.8,
+    "yield_at_ex": 6.47,
+    "fill_days": 129,
+    "fill_date": "2020-01-17"
+   },
+   {
+    "ex": "2020-07-13",
+    "cash": 5.0,
+    "pre_close": 88.3,
+    "ex_close": 83.1,
+    "yield_at_ex": 5.66,
+    "fill_days": 112,
+    "fill_date": "2020-12-21"
+   },
+   {
+    "ex": "2021-07-15",
+    "cash": 5.0,
+    "pre_close": 89.9,
+    "ex_close": 85.8,
+    "yield_at_ex": 5.56,
+    "fill_days": 440,
+    "fill_date": "2023-05-09"
+   },
+   {
+    "ex": "2022-06-23",
+    "cash": 5.0,
+    "pre_close": 75.2,
+    "ex_close": 71.5,
+    "yield_at_ex": 6.65,
+    "fill_days": 149,
+    "fill_date": "2023-02-02"
+   },
+   {
+    "ex": "2023-06-21",
+    "cash": 5.0,
+    "pre_close": 116.0,
+    "ex_close": 108.5,
+    "yield_at_ex": 4.31,
+    "fill_days": 22,
+    "fill_date": "2023-07-25"
+   },
+   {
+    "ex": "2024-06-25",
+    "cash": 5.2,
+    "pre_close": 132.0,
+    "ex_close": 129.0,
+    "yield_at_ex": 3.94,
+    "fill_days": 15,
+    "fill_date": "2024-07-16"
+   },
+   {
+    "ex": "2025-06-24",
+    "cash": 5.2,
+    "pre_close": 109.0,
+    "ex_close": 104.0,
+    "yield_at_ex": 4.77,
+    "fill_days": 13,
+    "fill_date": "2025-07-11"
+   },
+   {
+    "ex": "2026-06-23",
+    "cash": 6.0,
+    "pre_close": 141.0,
+    "ex_close": 130.0,
+    "yield_at_ex": 4.26,
+    "fill_days": 12,
+    "fill_date": "2026-07-09"
+   }
+  ],
+  "splits": []
+ },
+ "6163.TWO": {
+  "zh": "華電網",
+  "first_date": "2015-01-05",
+  "last": [
+   "2026-12-16",
+   39.849998474121094
+  ],
+  "events": [
+   {
+    "ex": "2018-08-27",
+    "cash": 0.5,
+    "pre_close": 13.05,
+    "ex_close": 13.15,
+    "yield_at_ex": 3.83,
+    "fill_days": 0,
+    "fill_date": "2018-08-27"
+   },
+   {
+    "ex": "2019-07-17",
+    "cash": 0.3,
+    "pre_close": 18.2,
+    "ex_close": 18.1,
+    "yield_at_ex": 1.65,
+    "fill_days": 2,
+    "fill_date": "2019-07-19"
+   },
+   {
+    "ex": "2020-07-29",
+    "cash": 0.4146,
+    "pre_close": 16.55,
+    "ex_close": 16.85,
+    "yield_at_ex": 2.51,
+    "fill_days": 0,
+    "fill_date": "2020-07-29"
+   },
+   {
+    "ex": "2022-09-12",
+    "cash": 0.3099,
+    "pre_close": 15.6,
+    "ex_close": 15.2,
+    "yield_at_ex": 1.99,
+    "fill_days": 63,
+    "fill_date": "2022-12-09"
+   },
+   {
+    "ex": "2023-09-08",
+    "cash": 0.2997,
+    "pre_close": 18.25,
+    "ex_close": 17.95,
+    "yield_at_ex": 1.64,
+    "fill_days": 56,
+    "fill_date": "2023-11-30"
+   },
+   {
+    "ex": "2024-09-05",
+    "cash": 0.3,
+    "pre_close": 23.8,
+    "ex_close": 23.85,
+    "yield_at_ex": 1.26,
+    "fill_days": 0,
+    "fill_date": "2024-09-05"
+   },
+   {
+    "ex": "2025-09-02",
+    "cash": 0.45,
+    "pre_close": 21.95,
+    "ex_close": 21.6,
+    "yield_at_ex": 2.05,
+    "fill_days": 2,
+    "fill_date": "2025-09-04"
+   },
+   {
+    "ex": "2026-09-09",
+    "cash": 0.5777,
+    "pre_close": 40.65,
+    "ex_close": 40.35,
+    "yield_at_ex": 1.42,
+    "fill_days": 6,
+    "fill_date": "2026-09-17"
+   }
+  ],
+  "splits": []
+ },
+ "3029.TW": {
+  "zh": "零壹",
+  "first_date": "2015-01-05",
+  "last": [
+   "2026-12-16",
+   150.5
+  ],
+  "events": [
+   {
+    "ex": "2015-08-25",
+    "cash": 0.3854,
+    "pre_close": 14.54,
+    "ex_close": 14.54,
+    "yield_at_ex": 2.65,
+    "fill_days": 0,
+    "fill_date": "2015-08-25"
+   },
+   {
+    "ex": "2016-08-25",
+    "cash": 0.9861,
+    "pre_close": 17.55,
+    "ex_close": 16.76,
+    "yield_at_ex": 5.62,
+    "fill_days": 27,
+    "fill_date": "2016-10-05"
+   },
+   {
+    "ex": "2017-08-22",
+    "cash": 1.1831,
+    "pre_close": 19.38,
+    "ex_close": 18.34,
+    "yield_at_ex": 6.11,
+    "fill_days": 19,
+    "fill_date": "2017-09-18"
+   },
+   {
+    "ex": "2018-08-21",
+    "cash": 1.2815,
+    "pre_close": 22.14,
+    "ex_close": 21.1,
+    "yield_at_ex": 5.79,
+    "fill_days": 120,
+    "fill_date": "2019-02-20"
+   },
+   {
+    "ex": "2019-06-28",
+    "cash": 1.4762,
+    "pre_close": 29.19,
+    "ex_close": 27.81,
+    "yield_at_ex": 5.06,
+    "fill_days": 4,
+    "fill_date": "2019-07-04"
+   },
+   {
+    "ex": "2020-06-10",
+    "cash": 1.9821,
+    "pre_close": 37.67,
+    "ex_close": 35.84,
+    "yield_at_ex": 5.26,
+    "fill_days": 10,
+    "fill_date": "2020-06-24"
+   },
+   {
+    "ex": "2021-07-16",
+    "cash": 2.9589,
+    "pre_close": 49.11,
+    "ex_close": 46.49,
+    "yield_at_ex": 6.03,
+    "fill_days": 157,
+    "fill_date": "2022-03-10"
+   },
+   {
+    "ex": "2022-03-16",
+    "cash": 3.6034,
+    "pre_close": 48.8,
+    "ex_close": 44.1,
+    "yield_at_ex": 7.38,
+    "fill_days": 230,
+    "fill_date": "2023-02-22"
+   },
+   {
+    "ex": "2023-03-17",
+    "cash": 3.5984,
+    "pre_close": 54.5,
+    "ex_close": 52.6,
+    "yield_at_ex": 6.6,
+    "fill_days": 1,
+    "fill_date": "2023-03-20"
+   },
+   {
+    "ex": "2024-03-21",
+    "cash": 3.9999,
+    "pre_close": 78.4,
+    "ex_close": 73.6,
+    "yield_at_ex": 5.1,
+    "fill_days": 12,
+    "fill_date": "2024-04-10"
+   },
+   {
+    "ex": "2025-03-20",
+    "cash": 5.0,
+    "pre_close": 147.0,
+    "ex_close": 142.0,
+    "yield_at_ex": 3.4,
+    "fill_days": 418,
+    "fill_date": "2026-12-04"
+   },
+   {
+    "ex": "2026-03-19",
+    "cash": 5.5,
+    "pre_close": 118.0,
+    "ex_close": 111.5,
+    "yield_at_ex": 4.66,
+    "fill_days": 123,
+    "fill_date": "2026-09-15"
+   }
+  ],
+  "splits": [
+   [
+    "2015-08-25",
+    1.0406780000000002
+   ]
+  ]
+ },
+ "6112.TW": {
+  "zh": "邁達特",
+  "first_date": "2015-01-05",
+  "last": [
+   "2026-12-16",
+   45.150001525878906
+  ],
+  "events": [
+   {
+    "ex": "2015-07-13",
+    "cash": 1.6454,
+    "pre_close": 24.11,
+    "ex_close": 22.79,
+    "yield_at_ex": 6.83,
+    "fill_days": 75,
+    "fill_date": "2015-10-28"
+   },
+   {
+    "ex": "2016-07-19",
+    "cash": 1.2341,
+    "pre_close": 24.19,
+    "ex_close": 22.68,
+    "yield_at_ex": 5.1,
+    "fill_days": 135,
+    "fill_date": "2017-02-07"
+   },
+   {
+    "ex": "2017-08-14",
+    "cash": 1.2958,
+    "pre_close": 26.95,
+    "ex_close": 25.22,
+    "yield_at_ex": 4.81,
+    "fill_days": 99,
+    "fill_date": "2018-01-04"
+   },
+   {
+    "ex": "2018-07-30",
+    "cash": 1.3605,
+    "pre_close": 34.01,
+    "ex_close": 31.9,
+    "yield_at_ex": 4.0,
+    "fill_days": 156,
+    "fill_date": "2019-03-22"
+   },
+   {
+    "ex": "2019-07-01",
+    "cash": 1.5,
+    "pre_close": 35.14,
+    "ex_close": 32.65,
+    "yield_at_ex": 4.27,
+    "fill_days": 33,
+    "fill_date": "2019-08-16"
+   },
+   {
+    "ex": "2020-06-17",
+    "cash": 2.0,
+    "pre_close": 45.95,
+    "ex_close": 42.2,
+    "yield_at_ex": 4.35,
+    "fill_days": 13,
+    "fill_date": "2020-07-08"
+   },
+   {
+    "ex": "2021-07-29",
+    "cash": 2.5,
+    "pre_close": 42.25,
+    "ex_close": 40.15,
+    "yield_at_ex": 5.92,
+    "fill_days": 410,
+    "fill_date": "2023-04-10"
+   },
+   {
+    "ex": "2022-07-11",
+    "cash": 2.5,
+    "pre_close": 35.9,
+    "ex_close": 33.9,
+    "yield_at_ex": 6.96,
+    "fill_days": 142,
+    "fill_date": "2023-02-09"
+   },
+   {
+    "ex": "2023-07-19",
+    "cash": 2.0,
+    "pre_close": 67.9,
+    "ex_close": 66.5,
+    "yield_at_ex": 2.95,
+    "fill_days": 1,
+    "fill_date": "2023-07-20"
+   },
+   {
+    "ex": "2024-07-17",
+    "cash": 2.75,
+    "pre_close": 70.3,
+    "ex_close": 68.1,
+    "yield_at_ex": 3.91,
+    "fill_days": 131,
+    "fill_date": "2025-02-06"
+   },
+   {
+    "ex": "2025-07-17",
+    "cash": 0.6,
+    "pre_close": 56.0,
+    "ex_close": 56.1,
+    "yield_at_ex": 1.07,
+    "fill_days": 0,
+    "fill_date": "2025-07-17"
+   },
+   {
+    "ex": "2026-07-16",
+    "cash": 1.65,
+    "pre_close": 43.65,
+    "ex_close": 42.25,
+    "yield_at_ex": 3.78,
+    "fill_days": 15,
+    "fill_date": "2026-08-06"
+   }
+  ],
+  "splits": [
+   [
+    "2016-07-19",
+    1.05
+   ],
+   [
+    "2017-08-14",
+    1.05
+   ],
+   [
+    "2018-07-30",
+    1.05
+   ],
+   [
+    "2019-07-01",
+    1.05
+   ]
+  ]
+ }
+}
